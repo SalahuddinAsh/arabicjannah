@@ -73,6 +73,9 @@ body.fresh #homeCovers{display:none}
 .top .iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1;padding:0}
 .top .iconbtn svg{width:22px;height:22px;flex:none;fill:currentColor}
 .top h1{white-space:nowrap;overflow:hidden}
+.titlebtn{all:unset;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border-radius:10px;max-width:100%}
+.titlebtn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.foot .mini{font-size:13px;min-height:36px}
 /* when the buttons need the room, the title shrinks to its moon logo */
 .top.tight h1 .ttxt{display:none}
 .top.tight h1 svg{display:block!important;width:28px;height:28px}
@@ -153,6 +156,43 @@ body.mine .mine-only{display:inline-flex!important}
 .th{flex:none;width:96px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--chip);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--leaf2)}
 .th img{width:100%;height:100%;object-fit:cover;display:block}
 .th.sc{background:linear-gradient(135deg,#ff8a3d,#ff5500);color:#fff}
+.th.qr{background:linear-gradient(135deg,#0f5132,#1f7a4d);color:#ffd96b;font:700 22px "Baloo Bhaijaan 2",Tajawal,sans-serif}
+.ib.saved{color:var(--leaf);font-weight:700}
+.ib.saved.sure{width:auto;padding:0 10px;background:#c0392b;color:#fff;font-size:13px}
+.qsearch{margin:0;min-height:46px}
+.dlg select{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px;color:var(--ink)}
+.qlist{max-height:40vh;overflow:auto;display:grid;gap:4px;border:1px solid var(--line);border-radius:14px;padding:6px}
+.dlg .qrow{display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 8px;border-radius:10px;color:var(--ink);font-size:16px;cursor:pointer}
+.dlg .qrow:hover{background:var(--chip)}
+.dlg .qrow.on{background:color-mix(in srgb,var(--leaf) 16%,transparent)}
+.dlg .qrow input{width:22px;height:22px;min-height:0;padding:0;flex:none;accent-color:var(--leaf)}
+.qn{flex:none;width:34px;height:28px;border-radius:8px;background:var(--chip);color:var(--leaf2);display:grid;place-items:center;font-size:13px;font-weight:700}
+.qrow b{flex:1;font-weight:700}.qrow small{color:var(--muted);font-size:12px}
+.qrange{background:var(--chip);border-radius:14px;padding:10px 12px;display:grid;gap:6px}
+.qr2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qrange small{color:var(--muted)}
+.bigbtn.wide{grid-column:1/-1;min-height:96px;background:linear-gradient(135deg,#0f5132,#1f7a4d);color:#fff}
+.bigbtn.wide b{color:#ffd96b}
+.qrs{font-size:15px!important}
+.qmode{background:linear-gradient(135deg,#0f5132,#1a6b44);color:#fff;border-radius:18px;padding:12px 14px;margin:2px 0 10px;display:grid;gap:10px;scroll-margin-top:12px}
+.qmx{width:40px;height:40px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;font-size:17px;cursor:pointer}
+.qmopen{margin:2px 0 10px;width:100%}
+.qmhead{display:flex;align-items:center;justify-content:space-between}
+.qmhead b{font:700 19px "Baloo Bhaijaan 2",Tajawal,sans-serif;color:#ffd96b}
+.qmode .mini{color:#ffd96b}
+
+.qmbody{display:grid;gap:10px}
+.qmode select,.qmode input{min-height:44px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff1a;color:#fff;padding:0 10px;font-size:16px;width:100%}
+.qmode option{color:#10261a;background:#fff}
+.qml{display:grid;gap:4px;font-size:13px;color:#d9efe2}
+.qmrow{display:grid;grid-template-columns:30px minmax(0,1fr) 86px;gap:8px;align-items:center}
+.qmrow span{font-weight:700;color:#d9efe2}
+.qmrow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qmode .note{color:#d9efe2;margin:0}
+.qmode input::placeholder{color:#ffffff99}
+.qmbtns{display:flex;flex-wrap:wrap;gap:8px}
+.qmbtns .btn{background:#ffffff26;color:#fff}
+.qmbtns .btn.main{background:var(--sun);color:#3a2a00}
 .th.lf{background:linear-gradient(135deg,#7b4bb7,#d0588f);color:#fff}
 .fileui{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;padding:12px 14px;background:linear-gradient(135deg,#5b2f91,#c0487f);color:#fff;text-align:center}
 .fart{width:64px;height:64px;border-radius:16px;background:#ffffff26;display:grid;place-items:center;font-size:34px}
@@ -293,7 +333,7 @@ dialog::backdrop{background:#06140dcc}
 <body class="noplay">
 <header class="top" id="topbar">
   <div class="top-in">
-    <h1 aria-label="لغة الجنة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.2A8.5 8.5 0 1 0 20.8 15 7 7 0 0 1 14.5 3.2z"/></svg><span class="ttxt" aria-hidden="true">لغة الجنة</span></h1>
+    <h1><button type="button" class="titlebtn" id="titleHelp" aria-label="لغة الجنة، طريقة الاستخدام" title="طريقة الاستخدام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.2A8.5 8.5 0 1 0 20.8 15 7 7 0 0 1 14.5 3.2z"/></svg><span class="ttxt" aria-hidden="true">لغة الجنة</span></button></h1>
     <button class="iconbtn" id="topBackup" aria-label="حفظ القوائم أو استرجاعها" title="حفظ القوائم أو استرجاعها"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 19V5M4.5 8.5 8 5l3.5 3.5M16 5v14M12.5 15.5 16 19l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <button class="iconbtn rep" id="repeat" aria-pressed="false" aria-label="التكرار: لا" title="التكرار: لا"></button>
     <button class="iconbtn sleep" id="sleepBtn" aria-pressed="false" aria-label="مؤقّت النوم" title="مؤقّت النوم"></button>
@@ -315,17 +355,30 @@ dialog::backdrop{background:#06140dcc}
       <div class="bigbtns">
         <button type="button" class="bigbtn" id="wRestore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 19V5M4.5 8.5 8 5l3.5 3.5M16 5v14M12.5 15.5 16 19l3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>استرجاع قوائم</b><span>عندك ملف قوائم من أحد؟</span></button>
         <button type="button" class="bigbtn" id="wAdd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><b>إضافة رابط أو ملف</b><span>الصق رابطًا أو اختر ملفات صوتية</span></button>
+        <button type="button" class="bigbtn wide" id="wQuran"><b>📖 القرآن الكريم</b><span>اختر القارئ والسور، واحفظها للاستماع دون إنترنت</span></button>
       </div>
       <button type="button" class="mini" id="wHelp">؟ طريقة الاستخدام</button>
     </section>
     <section id="pgList" aria-label="القائمة">
+      <section class="qmode" id="qmode" hidden aria-labelledby="qmH">
+        <div class="qmhead"><b id="qmH">📖 وضع القرآن</b><button type="button" class="mini" id="qmToggle" aria-expanded="true">إخفاء</button></div>
+        <div class="qmbody" id="qmBody">
+          <label class="qml">القارئ<select id="qmRec"></select></label>
+          <div class="qmrow"><span>من</span><select id="qmFS" aria-label="من سورة"></select><input id="qmFA" type="number" min="1" inputmode="numeric" aria-label="من الآية"></div>
+          <div class="qmrow"><span>إلى</span><select id="qmTS" aria-label="إلى سورة"></select><input id="qmTA" type="number" min="1" inputmode="numeric" aria-label="إلى الآية"></div>
+          <div class="qmrow2"><label class="qml">كرّر كل آية<select id="qmEach"></select></label><label class="qml">كرّر المدى<select id="qmRounds"></select></label></div>
+          <label class="qml">اسم المدى (مقترح، يمكنك تغييره مثل «حفظ أحمد»)<input id="qmName" maxlength="40"></label>
+          <p class="note" id="qmInfo"></p>
+          <div class="qmbtns"><button type="button" class="btn main" id="qmPlay">▶ تشغيل</button><button type="button" class="btn" id="qmSave">⬇ حفظ على الجهاز</button><button type="button" class="btn" id="qmAdd">＋ حفظ في القائمة</button><button type="button" class="btn" id="qmCancel" hidden>إلغاء التعديل</button></div>
+        </div>
+      </section>
       <div class="filters"><div class="lbl">التصنيف</div><div class="chips" id="cats"></div>
       <div class="lbl">العمر</div><div class="chips" id="ages"></div></div>
     </section>
     <div class="count" id="count"></div>
     <ul class="list" id="list"></ul>
     <input type="file" id="importAllFile" accept=".json,application/json,.txt,text/plain" hidden>
-    <p class="foot">التشغيل عبر مشغّلات يوتيوب وساوندكلاود الرسمية · جميع الحقوق لأصحابها<small class="ver" id="ver"></small></p>
+    <p class="foot">التشغيل عبر مشغّلات يوتيوب وساوندكلاود الرسمية · جميع الحقوق لأصحابها<small class="ver"><button type="button" class="mini" id="footHelp">؟ طريقة الاستخدام</button> · <span id="ver"></span></small></p>
   </main>
 
   <aside id="np" aria-label="المشغّل">
@@ -410,11 +463,10 @@ dialog::backdrop{background:#06140dcc}
 </div></dialog>
 
 <dialog id="backupDlg"><div class="dlg">
-  <h3>حفظ القوائم والمساعدة</h3>
+  <h3>حفظ القوائم واسترجاعها</h3>
   <div class="menu">
     <button class="btn" type="button" id="exportAll">⬇ حفظ القوائم في ملف</button>
     <button class="btn" type="button" id="importAll">⬆ استرجاع من ملف</button>
-    <button class="btn" type="button" id="openHelp">؟ طريقة الاستخدام</button>
   </div>
   <p class="note">قوائمك محفوظة على هذا الجهاز فقط. احفظها في ملف ‎.json‎ لتنقلها إلى جهاز آخر أو تحتفظ بنسخة.</p>
   <div class="row"><button class="btn" type="button" data-close>إغلاق</button></div>
@@ -436,6 +488,14 @@ dialog::backdrop{background:#06140dcc}
       <li><b>اضغط مطولًا</b> على عنصر لتحديد عدة عناصر ثم «⏭ إلى التالي».</li>
       <li>⋮⋮ اسحبه لتغيير الترتيب. ♡ للمفضلة، رمز المشاركة لإرساله، 🗑 للحذف (ضغطتان).</li>
     </ul>
+    <h4>القرآن الكريم</h4>
+    <ul>
+      <li>غلاف «القرآن الكريم» أول الصف. اضغط ＋ أو اضغط الغلاف مطولًا ثم «إضافة سور»: اختر القارئ، وابحث عن السورة أو استخدم «جزء عمّ» و«قصار السور»، وحدّد سورة أو أكثر.</li>
+      <li>عند تحديد سورة واحدة يمكنك اختيار مدى من الآيات (من آية إلى آية).</li>
+      <li><b>وضع القرآن</b> أعلى قائمة القرآن: اختر من سورة وآية إلى سورة وآية (ولو امتد عبر عدة سور)، وكرّر كل آية أو المدى كله، ثم ▶. «＋ حفظ في القائمة» يحفظه صفًّا تشغّله لاحقًا بضغطة واحدة مع إعدادات التكرار، ويمكنك تسميته (مثلًا «حفظ أحمد الجديد» و«مراجعة مريم») ليناسب كل طفل. ✎ عليه يعيده إلى اللوحة للتعديل.</li>
+      <li>✎ يغيّر مدى الآيات للسورة نفسها (مثلًا كلما حفظ الطفل آيات جديدة).</li>
+      <li>⬇ يحفظ السورة كاملة على الجهاز مرة واحدة، و✓ تعني أنها محفوظة؛ كل مدى من السورة نفسها يستخدم الملف نفسه.</li>
+    </ul>
     <h4>الشريط العلوي</h4>
     <ul>
       <li>🔍 بحث في كل القوائم · ＋ إضافة رابط أو ملفات صوتية · ▶ تشغيل قائمة (عشوائي أو بالترتيب)</li>
@@ -454,6 +514,30 @@ dialog::backdrop{background:#06140dcc}
     <p class="note" id="helpVer"></p>
   </div>
   <div class="row"><button class="btn" type="button" data-close>إغلاق</button></div>
+</div></dialog>
+
+<dialog id="quranDlg"><div class="dlg">
+  <h3>📖 إضافة سور</h3>
+  <label>القارئ<select id="qRec"></select></label>
+  <input class="search qsearch" id="qSearch" type="search" placeholder="ابحث باسم السورة أو رقمها" aria-label="بحث عن سورة">
+  <div class="chips"><button type="button" class="chip" id="qJuz">جزء عمّ</button><button type="button" class="chip" id="qShort">قصار السور</button><button type="button" class="chip" id="qNone">إلغاء التحديد</button></div>
+  <div class="qlist" id="qList" role="group" aria-label="السور"></div>
+  <div class="qrange" id="qRange" hidden>
+    <b id="qRangeName"></b>
+    <div class="qr2"><label>من الآية<input id="qFrom" type="number" min="1" inputmode="numeric"></label><label>إلى الآية<input id="qTo" type="number" min="1" inputmode="numeric"></label></div>
+    <small>اتركها كما هي لتشغيل السورة كاملة. يمكنك تغييرها لاحقًا بزر ✎ دون تحميل جديد.</small>
+  </div>
+  <p class="msg" id="qMsg"></p>
+  <div class="row"><button class="btn main" type="button" id="qGo" disabled>اختر سورة أو أكثر</button><button class="btn" type="button" data-close>إغلاق</button></div>
+</div></dialog>
+
+<dialog id="rangeDlg"><div class="dlg">
+  <h3 id="rangeH"></h3>
+  <p class="note" id="rangeSub"></p>
+  <div class="qr2"><label>من الآية<input id="rFrom" type="number" min="1" inputmode="numeric"></label><label>إلى الآية<input id="rTo" type="number" min="1" inputmode="numeric"></label></div>
+  <button type="button" class="mini" id="rWhole">السورة كاملة</button>
+  <p class="msg" id="rMsg"></p>
+  <div class="row"><button class="btn main" type="button" id="rSave">حفظ</button><button class="btn" type="button" data-close>إغلاق</button></div>
 </div></dialog>
 
 <dialog id="shareDlg"><div class="dlg">
@@ -516,6 +600,11 @@ function toLines(recs){
 function parseLink(raw){
   let s=String(raw||"").trim();if(!s)return null;
   /* an audio file on this device: only its size and name are kept */
+  const qs=s.match(/^qsession:(\d+)\/(\d{1,3}):(\d+)-(\d{1,3}):(\d+)\/(\d+)\/(\d+)$/);
+  if(qs){const o={kind:"qsession",rec:+qs[1],fs:+qs[2],fa:+qs[3],ts:+qs[4],ta:+qs[5],each:Math.min(Math.max(+qs[6],1),20),rounds:Math.min(+qs[7],50)};
+    if(o.fs<1||o.ts>114||o.ts<o.fs)return null;return o}
+  const qm=s.match(/^quran:(\d+)\/(\d{1,3})(?:\/(\d+)-(\d+))?$/);
+  if(qm){const surah=+qm[2];if(surah<1||surah>114)return null;return{kind:"quran",rec:+qm[1],surah,from:qm[3]?+qm[3]:0,to:qm[4]?+qm[4]:0}}
   const lm=s.match(/^local:(\d+)\/(.+)$/);
   if(lm){let name=lm[2];try{name=decodeURIComponent(name)}catch(e){}return{kind:"local",key:lm[1]+"/"+lm[2],name,size:+lm[1]}}
   if(!/^https?:\/\//i.test(s))s="https://"+s;
@@ -557,6 +646,8 @@ function linkKey(link){
   if(p.kind==="yt")return"yt:"+p.id;
   if(p.kind==="ytlist")return"ytl:"+p.list;
   if(p.kind==="local")return"f:"+p.key;
+  if(p.kind==="qsession")return"qs:"+p.rec+"/"+p.fs+":"+p.fa+"-"+p.ts+":"+p.ta+"/"+p.each+"/"+p.rounds;
+  if(p.kind==="quran")return"q:"+p.rec+"/"+p.surah+(p.from?"/"+p.from+"-"+p.to:"");
   return"sc:"+p.url.toLowerCase();
 }
 /*LOGIC-END*/
@@ -619,7 +710,7 @@ function searchView(){
   const sources=[{name:"المختارات",items:toItems(parseLines(CORE)).items},...LISTS.map(l=>({name:l.name,items:toItems(l.items).items}))];
   const out=[];
   sources.forEach(src=>src.items.forEach(it=>{
-    const units=unitsOf(it),self=hit(it.title,it.cat,it.age,it.link);
+    const units=unitsOf(it),self=hit(it.title,it.cat,it.age,it.link,it.src.kind==="quran"||it.src.kind==="qsession"?recName(it.src.rec):"");
     if(units){const tr=self?units:units.filter(u=>hit(u.title,u.link,it.cat,it.age,it.title));if(tr.length)out.push({it,units:tr,list:src.name})}
     else if(self)out.push({it,units:null,list:src.name});
   }));
@@ -636,17 +727,22 @@ function thumb(it){
   else if(it.src.kind==="yt"||(it.src.kind==="ytlist"&&it.src.id)){const i=document.createElement("img");i.loading="lazy";i.alt="";
     i.src="https://i.ytimg.com/vi/"+encodeURIComponent(it.src.id)+"/mqdefault.jpg";d.appendChild(i)}
   else if(it.src.kind==="sc"){d.classList.add("sc");d.textContent=it.src.set?"قائمة ساوندكلاود":"ساوندكلاود"}
+  else if(it.src.kind==="quran"){d.classList.add("qr");d.textContent=ar(it.src.surah)}
+  else if(it.src.kind==="qsession"){d.classList.add("qr","qrs");d.textContent=it.src.fs===it.src.ts?ar(it.src.fs):ar(it.src.fs)+"–"+ar(it.src.ts)}
   else if(it.src.kind==="local"){d.classList.add("lf");d.textContent=fileMap.has(it.src.key)?"♪ ملف":"♪ ملف ·"}
   else{d.classList.add("pl");d.textContent="قائمة يوتيوب"}
   return d;
 }
 /* version shown at the bottom and in the guide (change when publishing a new version) */
-const APP_VERSION="١",APP_DATE="٢٠٢٦-١١-٣٠";
+const APP_VERSION="٢",APP_DATE="٢٠٢٦-١١-٣٠";
 /* first visit: nothing to show yet, so explain how to start */
+let qOpened=false;
 const isEmptyStart=()=>!parseLines(CORE).length&&!LISTS.some(l=>l.items.length);
 function render(){
-  const fresh=page==="list"&&isEmptyStart();
+  const fresh=page==="list"&&isEmptyStart()&&!(tab===QURAN_ID&&qOpened);
   $("welcome").hidden=!fresh;document.body.classList.toggle("fresh",fresh);$("pgList").hidden=fresh;$("list").hidden=fresh;$("count").hidden=fresh;
+  const showQM=page==="list"&&tab===QURAN_ID&&!fresh;$("qmode").hidden=!showQM;
+  if(showQM){qmInit();const hid=!!LS("lj-qmhide")&&!qmEditing;$("qmBody").hidden=hid;$("qmToggle").textContent=hid?"إظهار":"إخفاء";$("qmToggle").setAttribute("aria-expanded",String(!hid))}
   if(page==="list"){
     const cats=[...new Set(ITEMS.map(i=>i.cat))];
     const ages=[...new Set(ITEMS.map(i=>i.age))].filter(a=>!a.includes("كل")).sort((a,b)=>(AGE_ORDER.indexOf(a)+99)%99-(AGE_ORDER.indexOf(b)+99)%99);
@@ -658,7 +754,7 @@ function render(){
   const v=view(),flat=v.flatMap(x=>x.units||[x.it]),ul=$("list");ul.textContent="";
   $("count").textContent=srch?"نتائج البحث في كل القوائم: "+ar(flat.length):"";
   if(!v.length){const li=document.createElement("li");li.className="empty";
-    li.textContent=page==="search"?(query.trim()?"لا توجد نتائج لـ «"+query.trim()+"».":"اكتب اسمًا أو تصنيفًا أو عمرًا أو رابطًا للبحث في كل القوائم."):ITEMS.length?"لا يوجد شيء بهذه الاختيارات.":tab!=="core"?"القائمة فارغة. اضغط «＋ إضافة» والصق رابط يوتيوب أو ساوندكلاود.":"القائمة فارغة حاليًا.";ul.appendChild(li)}
+    li.textContent=tab===QURAN_ID&&page==="list"?"لا توجد مديات محفوظة بعد. اختر مدى في «وضع القرآن» أعلاه، ثم ▶ تشغيل أو «＋ حفظ في القائمة».":page==="search"?(query.trim()?"لا توجد نتائج لـ «"+query.trim()+"».":"اكتب اسمًا أو تصنيفًا أو عمرًا أو رابطًا للبحث في كل القوائم."):ITEMS.length?"لا يوجد شيء بهذه الاختيارات.":tab!=="core"?"القائمة فارغة. اضغط «＋ إضافة» والصق رابط يوتيوب أو ساوندكلاود.":"القائمة فارغة حاليًا.";ul.appendChild(li)}
   const reorder=page==="list"&&!cat&&!age&&(tab==="next"||(tab!=="core"&&!!curList()));
   lastFlat=v;
   const row=(it,opts)=>{
@@ -667,7 +763,10 @@ function render(){
     b.className="item"+(opts.head?" ghead":"")+(!opts.head&&cur&&cur.link===it.link?" cur":"");
     const t=document.createElement("div");t.className="it";const bb=document.createElement("b");bb.textContent=it.title;
     const sp=document.createElement("span");sp.textContent=opts.sub||it.cat;
-    if(!opts.track){const tg=document.createElement("span");tg.className="tag";tg.textContent=it.age;sp.appendChild(tg)}
+    const isQ=it.src.kind==="quran"||it.src.kind==="qsession";
+    if(it.src.kind==="qsession")sp.textContent=(it.title!==qsTitle(it.src)?qsTitle(it.src)+" · ":"")+qsSub(it.src)+(qsSaved(it.src)?" · محفوظة":"");
+    else if(isQ)sp.textContent=recName(it.src.rec)+(it.src.from?" · الآيات "+ar(it.src.from)+"–"+ar(it.src.to):"")+(isSaved(it.src)?" · محفوظة":"");
+    if(!opts.track&&!isQ){const tg=document.createElement("span");tg.className="tag";tg.textContent=it.age;sp.appendChild(tg)}
     if(opts.head){const bd=document.createElement("span");bd.className="badge";bd.textContent="قائمة تشغيل";sp.prepend(bd)}
     if(opts.track){const n=document.createElement("span");n.className="num";const on=cur&&cur.link===it.link;n.textContent=on?"▶":ar(opts.num);if(on)n.setAttribute("aria-label","يُشغَّل الآن");b.append(n,t)}
     else{t.append(bb,sp);b.append(thumb(opts.art?{...it,art:opts.art}:it),t)}
@@ -703,7 +802,7 @@ function render(){
 }
 function show(which){
   $("idle").style.display="none";
-  $("ytBox").classList.toggle("on",which==="yt");$("scBox").classList.toggle("on",which==="sc");$("fileBox").classList.toggle("on",which==="local");
+  $("ytBox").classList.toggle("on",which==="yt");$("scBox").classList.toggle("on",which==="sc");$("fileBox").classList.toggle("on",which==="local");if(which!=="local")qEnd=null;
   if(which!=="local")try{$("aud").pause()}catch(e){}
   $("screen").classList.toggle("sc",which==="sc");
   if(which!=="yt"&&yt&&ytReady)try{yt.pauseVideo()}catch(e){}
@@ -716,7 +815,7 @@ function play(){
   updateNav();updateDockH();
   if(tab==="next"&&!upNextItems().length){tab=LS("lj-tab")||"core";refresh()}else if(tab==="next"){refresh()}else{renderTabs();render()}
   clearTimeout(startTimer);
-  if(cur.src.kind==="sc")playSc(cur);else if(cur.src.kind==="local")playLocal(cur);else playYt(cur);
+  if(cur.src.kind==="sc")playSc(cur);else if(cur.src.kind==="local")playLocal(cur);else if(cur.src.kind==="quran")playQuran(cur);else if(cur.src.kind==="qsession")playQSession(cur);else playYt(cur);
   startTimer=setTimeout(()=>retryPlay(cur),2500);
 }
 function updateNav(){
@@ -750,7 +849,7 @@ function failed(msg){
 /* if the player has not started after a moment, ask it once more before showing the hint */
 function retryPlay(it){
   if(!it||cur!==it)return;
-  if(it.src.kind==="local")return;
+  if(isAud(it.src.kind))return;
   const again=()=>{if(cur!==it)return;if(it.src.kind==="sc"){try{sc&&sc.play()}catch(e){}}else{try{yt&&ytReady&&yt.playVideo()}catch(e){}}startTimer=setTimeout(checkStarted,2500)};
   if(it.src.kind==="sc"){if(sc)sc.isPaused(p=>{if(p)again()});else again()}
   else if(yt&&ytReady){const st=yt.getPlayerState();if(st!==1&&st!==3)again()}
@@ -758,7 +857,7 @@ function retryPlay(it){
 function checkStarted(){
   const it=cur;if(!it)return;
   const warn=()=>{if(cur===it)setHint("إذا لم يبدأ التشغيل تلقائيًا، اضغط زر التشغيل داخل المشغّل.",true)};
-  if(it.src.kind==="local")return;
+  if(isAud(it.src.kind))return;
   if(it.src.kind==="sc"){if(sc)sc.isPaused(p=>{if(p)warn()})}
   else if(yt&&ytReady){const s=yt.getPlayerState();if(s!==1&&s!==3)warn()}
 }
@@ -790,6 +889,7 @@ async function fileFor(src){
   return null;
 }
 let audURL="";
+const isAud=k=>k==="local"||k==="quran"||k==="qsession";
 async function playLocal(it){
   show("local");$("fileT").textContent=it.title;
   const f=await fileFor(it.src);if(cur!==it)return;
@@ -810,10 +910,10 @@ $("relinkGo").onclick=async()=>{
   if(it&&cur===it){if(fileMap.has(it.src.key))play();else setHint("لم يكن «"+it.src.name+"» من الملفات المختارة.",true)}
 };
 (()=>{const a=$("aud");
-  a.addEventListener("ended",()=>{if(cur&&cur.src.kind==="local")ended()});
-  a.addEventListener("play",()=>{if(cur&&cur.src.kind==="local"){isPlaying=true;errRun=0;showPlayBtn()}});
-  a.addEventListener("pause",()=>{if(cur&&cur.src.kind==="local"){isPlaying=false;showPlayBtn()}});
-  a.addEventListener("error",()=>{if(cur&&cur.src.kind==="local"&&a.getAttribute("src"))failed("تعذّر تشغيل «"+cur.title+"» (قد لا يدعم المتصفح هذا النوع من الملفات).")});
+  a.addEventListener("ended",()=>{if(!cur||!isAud(cur.src.kind))return;if(cur.src.kind==="qsession"){qEnd=null;qsNext()}else ended()});
+  a.addEventListener("play",()=>{if(cur&&isAud(cur.src.kind)){isPlaying=true;errRun=0;showPlayBtn()}});
+  a.addEventListener("pause",()=>{if(cur&&isAud(cur.src.kind)){isPlaying=false;showPlayBtn()}});
+  a.addEventListener("error",()=>{if(cur&&isAud(cur.src.kind)&&a.getAttribute("src"))failed("تعذّر تشغيل «"+cur.title+"» (قد لا يدعم المتصفح هذا النوع من الملفات).")});
   if("mediaSession" in navigator)try{
     navigator.mediaSession.setActionHandler("nexttrack",()=>{errRun=0;next()});
     navigator.mediaSession.setActionHandler("previoustrack",()=>{errRun=0;prev()});
@@ -830,6 +930,282 @@ $("addFiles").onclick=async()=>{
   saveLists();refresh();
   const msg=$("addMsg");msg.textContent=n?"✓ أُضيف "+ar(n)+" ملف إلى «"+l.name+"».":"هذه الملفات موجودة في القائمة.";msg.className="msg "+(n?"ok":"bad");
 };
+
+/* ================= القرآن الكريم =================
+   Audio + per-ayah timings come from Quran.com's free service (api.qurancdn.com / quranicaudio.com).
+   An item is stored as  quran:<reciter>/<surah>  or  quran:<reciter>/<surah>/<from>-<to>  */
+const QURAN_ID="quran";
+const RECITERS=[[12,"محمود خليل الحصري","المعلّم"],[168,"محمد صديق المنشاوي","مع ترديد الأطفال"],[6,"محمود خليل الحصري","مرتّل"],
+  [9,"محمد صديق المنشاوي","مرتّل"],[7,"مشاري راشد العفاسي","مرتّل"],[2,"عبد الباسط عبد الصمد","مرتّل"],[1,"عبد الباسط عبد الصمد","مجوّد"],
+  [97,"ياسر الدوسري","مرتّل"],[10,"سعود الشريم","مرتّل"],[3,"عبد الرحمن السديس","مرتّل"],[4,"أبو بكر الشاطري","مرتّل"],
+  [5,"هاني الرفاعي","مرتّل"],[161,"خليفة الطنيجي","مرتّل"],[173,"مشاري راشد العفاسي","مرتّل (تسجيل ثانٍ)"]];
+const recName=id=>{const r=RECITERS.find(x=>x[0]===+id);return r?r[1]+" · "+r[2]:"قارئ "+id};
+function quranList(create){
+  let q=LISTS.find(l=>l.id===QURAN_ID);
+  if(!q&&create){q={id:QURAN_ID,name:"القرآن الكريم",items:[]};LISTS.unshift(q)}
+  return q;
+}
+/* surah names and ayah counts (fetched once, then kept on this device) */
+let SURAHS=null;try{const c=JSON.parse(LS("lj-surahs")||"null");if(Array.isArray(c)&&c.length===114)SURAHS=c}catch(e){}
+async function loadSurahs(){
+  if(SURAHS)return SURAHS;
+  const r=await fetch("https://api.quran.com/api/v4/chapters?language=ar");if(!r.ok)throw new Error("net");
+  SURAHS=(await r.json()).chapters.map(c=>({n:c.id,name:c.name_arabic,ayahs:c.verses_count}));
+  LSset("lj-surahs",JSON.stringify(SURAHS));return SURAHS;
+}
+/* Arabic number agreement: ٢ آيتان، ٣–١٠ آيات، otherwise آية */
+const ayahCount=n=>n===1?"آية واحدة":n===2?"آيتان":ar(n)+(n>=3&&n<=10?" آيات":" آية");
+const surahName=n=>SURAHS&&SURAHS[n-1]?SURAHS[n-1].name:"رقم "+ar(n);
+/* audio address + ayah timings for one reciter/surah (kept on this device so downloaded surahs work offline) */
+const QMETA=new Map();try{Object.entries(JSON.parse(LS("lj-qmeta")||"{}")).forEach(([k,v])=>QMETA.set(k,v))}catch(e){}
+async function quranAudio(rec,surah){
+  const k=rec+"/"+surah;if(QMETA.has(k))return QMETA.get(k);
+  const r=await fetch("https://api.qurancdn.com/api/qdc/audio/reciters/"+rec+"/audio_files?chapter="+surah+"&segments=true");
+  if(!r.ok)throw new Error("net");
+  const f=(await r.json()).audio_files[0];
+  const m={url:f.audio_url,t:(f.verse_timings||[]).map(v=>[v.timestamp_from,v.timestamp_to])};
+  QMETA.set(k,m);LSset("lj-qmeta",JSON.stringify(Object.fromEntries(QMETA)));return m;
+}
+/* saved for offline: kept in the browser's cache storage */
+const QCACHE="lj-quran-audio",qSaved=new Set(),qBusy=new Set();
+(async()=>{try{if(!window.caches)return;const c=await caches.open(QCACHE);(await c.keys()).forEach(r=>qSaved.add(r.url));if(qSaved.size)render()}catch(e){}})();
+const isSaved=src=>{const m=QMETA.get(src.rec+"/"+src.surah);return!!(m&&qSaved.has(m.url))};
+async function saveSurah(src,quiet){
+  const k=src.rec+"/"+src.surah;if(qBusy.has(k))return;qBusy.add(k);render();
+  try{
+    if(!window.caches)throw new Error("nocache");
+    if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+    const m=await quranAudio(src.rec,src.surah),c=await caches.open(QCACHE);
+    if(!(await c.match(m.url))){const r=await fetch(m.url);if(!r.ok)throw new Error("net");await c.put(m.url,r)}
+    qSaved.add(m.url);if(!quiet)setHint("✓ حُفظت سورة "+surahName(src.surah)+" للاستماع دون إنترنت.");
+  }catch(e){setHint("تعذّر حفظ سورة "+surahName(src.surah)+". تحقّق من الاتصال.",true)}
+  qBusy.delete(k);render();
+}
+async function unsaveSurah(src){
+  const m=QMETA.get(src.rec+"/"+src.surah);if(!m)return;
+  try{const c=await caches.open(QCACHE);await c.delete(m.url)}catch(e){}
+  qSaved.delete(m.url);render();setHint("حُذفت سورة "+surahName(src.surah)+" من الجهاز.");
+}
+async function saveAllQuran(){
+  const q=quranList(false);if(!q)return;const seen=new Set(),todo=[];
+  q.items.forEach(r=>{const p=parseLink(r.link);if(p&&p.kind==="quran"){const k=p.rec+"/"+p.surah;if(!seen.has(k)){seen.add(k);todo.push(p)}}});
+  let n=0;for(const p of todo){if(!isSaved(p)){await saveSurah(p,true);if(isSaved(p))n++}}
+  setHint(n?"✓ حُفظت "+ar(n)+" سورة للاستماع دون إنترنت.":"كل السور محفوظة على الجهاز.");
+}
+/* playing: the same audio player as device files; a range stops after its last ayah */
+let qEnd=null;
+async function playQuran(it){
+  const s=it.src;show("local");qEnd=null;
+  $("fileT").textContent=it.title+" — "+recName(s.rec)+(s.from?" · الآيات "+ar(s.from)+"–"+ar(s.to):"");
+  let m;try{m=await quranAudio(s.rec,s.surah)}catch(e){if(cur===it)failed("تعذّر تحميل التلاوة. تحقّق من الاتصال.");return}
+  if(cur!==it)return;
+  let url=m.url;
+  try{if(window.caches){const hit=await (await caches.open(QCACHE)).match(m.url);if(hit){if(audURL)URL.revokeObjectURL(audURL);audURL=URL.createObjectURL(await hit.blob());url=audURL}}}catch(e){}
+  if(cur!==it)return;
+  const a=$("aud"),startAt=s.from&&m.t[s.from-1]?m.t[s.from-1][0]/1000:0;
+  qEnd=s.to&&m.t[s.to-1]?m.t[s.to-1][1]/1000:null;
+  a.src=url;
+  if(startAt)a.addEventListener("loadedmetadata",()=>{try{a.currentTime=startAt}catch(e){}},{once:true});
+  a.play().catch(()=>setHint("اضغط زر التشغيل في المشغّل لبدء التلاوة.",true));
+  if("mediaSession" in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:it.title,artist:recName(s.rec),album:"القرآن الكريم"})}catch(e){}
+}
+/* ✎ change the ayah range of an existing surah (the saved file stays the same) */
+let rangeFor=null;
+async function openRange(it){
+  rangeFor=it;try{await loadSurahs()}catch(e){setHint("تعذّر تحميل بيانات السور. تحقّق من الاتصال.",true);return}
+  const s=SURAHS[it.src.surah-1];
+  $("rangeH").textContent="سورة "+s.name;$("rangeSub").textContent=recName(it.src.rec)+" · "+ayahCount(s.ayahs);
+  $("rFrom").max=$("rTo").max=s.ayahs;$("rFrom").value=it.src.from||1;$("rTo").value=it.src.to||s.ayahs;
+  $("rMsg").textContent="";$("rangeDlg").showModal();
+}
+$("rWhole").onclick=()=>{if(!rangeFor)return;$("rFrom").value=1;$("rTo").value=SURAHS[rangeFor.src.surah-1].ayahs};
+$("rSave").onclick=()=>{
+  const it=rangeFor,l=curList();if(!it||!l)return;
+  const n=SURAHS[it.src.surah-1].ayahs;let f=Math.round(+$("rFrom").value||1),t=Math.round(+$("rTo").value||n);
+  f=Math.min(Math.max(f,1),n);t=Math.min(Math.max(t,f),n);
+  const link="quran:"+it.src.rec+"/"+it.src.surah+(f>1||t<n?"/"+f+"-"+t:"");
+  if(link===it.link){$("rangeDlg").close();return}
+  if(l.items.some(r=>String(r.link).trim()===link)){$("rMsg").textContent="هذا المدى موجود في القائمة.";$("rMsg").className="msg bad";return}
+  const rec=l.items.find(r=>String(r.link).trim()===it.link);if(!rec)return;
+  rec.link=link;saveLists();$("rangeDlg").close();
+  const playing=cur&&cur.link===it.link;
+  if(playing){cur.link=link;cur.src=parseLink(link);play()}
+  refresh();
+  setHint(f===1&&t===n?"✓ سورة "+SURAHS[it.src.surah-1].name+" كاملة.":"✓ الآيات "+ar(f)+"–"+ar(t)+" من سورة "+SURAHS[it.src.surah-1].name+".");
+};
+
+/* the picker: reciter, search, quick groups, tick surahs, optional ayah range */
+const qSel=new Set();
+async function openQuranPicker(){
+  quranList(true);if(tab!==QURAN_ID)selectTab(QURAN_ID);
+  qSel.clear();$("qSearch").value="";$("qMsg").textContent="";$("qMsg").className="msg";
+  const sel=$("qRec");if(!sel.options.length)RECITERS.forEach(([id,n,st])=>{const o=document.createElement("option");o.value=id;o.textContent=n+" · "+st;sel.appendChild(o)});
+  sel.value=LS("lj-qrec")||"12";
+  $("qList").textContent="جارٍ تحميل السور…";$("quranDlg").showModal();
+  try{await loadSurahs();renderQList()}catch(e){$("qList").textContent="تعذّر تحميل قائمة السور. تحقّق من الاتصال ثم أعد المحاولة."}
+}
+function renderQList(){
+  const box=$("qList");box.textContent="";if(!SURAHS)return;
+  const q=norm($("qSearch").value.trim()).replace(/^سوره\s*/,""),qd=$("qSearch").value.trim().replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  SURAHS.filter(s=>!q||norm(s.name).includes(q)||String(s.n)===qd).forEach(s=>{
+    const lb=document.createElement("label");lb.className="qrow"+(qSel.has(s.n)?" on":"");
+    const cb=document.createElement("input");cb.type="checkbox";cb.checked=qSel.has(s.n);
+    cb.onchange=()=>{cb.checked?qSel.add(s.n):qSel.delete(s.n);lb.classList.toggle("on",cb.checked);qCount()};
+    const n=document.createElement("span");n.className="qn";n.textContent=ar(s.n);
+    const t=document.createElement("b");t.textContent=s.name;
+    const c=document.createElement("small");c.textContent=ayahCount(s.ayahs);
+    lb.append(cb,n,t,c);box.appendChild(lb);
+  });
+  if(!box.children.length)box.textContent="لا توجد سورة بهذا الاسم.";
+  qCount();
+}
+function qCount(){
+  const n=qSel.size;$("qGo").textContent=n?"إضافة ("+ar(n)+(n===1?" سورة)":" سور)"):"اختر سورة أو أكثر";$("qGo").disabled=!n;
+  const one=n===1?SURAHS[[...qSel][0]-1]:null;$("qRange").hidden=!one;
+  if(one){const f=$("qFrom"),t=$("qTo");f.max=t.max=one.ayahs;$("qRangeName").textContent="سورة "+one.name+" ("+ayahCount(one.ayahs)+")";
+    if(f.dataset.s!==String(one.n)){f.dataset.s=String(one.n);f.value=1;t.value=one.ayahs}}
+}
+$("qSearch").oninput=renderQList;
+$("qJuz").onclick=()=>{for(let i=78;i<=114;i++)qSel.add(i);renderQList()};
+$("qShort").onclick=()=>{for(let i=93;i<=114;i++)qSel.add(i);renderQList()};
+$("qNone").onclick=()=>{qSel.clear();renderQList()};
+$("qRec").onchange=()=>LSset("lj-qrec",$("qRec").value);
+$("qGo").onclick=()=>{
+  const q=quranList(true),rec=+$("qRec").value,picked=[...qSel].sort((a,b)=>a-b);if(!picked.length)return;
+  let range="";
+  if(picked.length===1){
+    const s=SURAHS[picked[0]-1];let f=Math.round(+$("qFrom").value||1),t=Math.round(+$("qTo").value||s.ayahs);
+    f=Math.min(Math.max(f,1),s.ayahs);t=Math.min(Math.max(t,f),s.ayahs);
+    if(f>1||t<s.ayahs)range="/"+f+"-"+t;
+  }
+  const have=new Set(q.items.map(r=>linkKey(String(r.link).trim())));let n=0;
+  picked.forEach(sn=>{const link="quran:"+rec+"/"+sn+range;if(have.has(linkKey(link)))return;have.add(linkKey(link));
+    q.items.push({link,title:"سورة "+SURAHS[sn-1].name,cat:"قرآن",age:"",added:Date.now()});n++});
+  LSset("lj-qrec",String(rec));saveLists();$("quranDlg").close();selectTab(QURAN_ID);
+  setHint(n?"✓ أُضيف "+ar(n)+(n===1?" سورة":" سور")+" بصوت "+recName(rec)+".":"هذه السور موجودة في القائمة بالقارئ نفسه.",!n);
+};
+
+/* ================= وضع القرآن: a range that may cross surahs, with repeat each ayah / repeat the range =================
+   stored as  qsession:<reciter>/<fromSurah>:<fromAyah>-<toSurah>:<toAyah>/<eachAyah>/<rounds>   (rounds 0 = nonstop) */
+const qsLink=o=>"qsession:"+o.rec+"/"+o.fs+":"+o.fa+"-"+o.ts+":"+o.ta+"/"+o.each+"/"+o.rounds;
+function qsTitle(o){return surahName(o.fs)+" "+ar(o.fa)+" – "+surahName(o.ts)+" "+ar(o.ta)}
+function qsSub(o){return recName(o.rec)+(o.each>1?" · كل آية ×"+ar(o.each):"")+(o.rounds!==1?" · المدى "+(o.rounds?"×"+ar(o.rounds):"بلا توقف"):"")}
+function qsSurahs(o){const a=[];for(let s=o.fs;s<=o.ts;s++)a.push({rec:o.rec,surah:s});return a}
+const qsSaved=o=>qsSurahs(o).every(isSaved);
+async function qsSaveAll(o){const list=qsSurahs(o);let i=0;for(const s of list){i++;setHint("جارٍ الحفظ على الجهاز: "+ar(i)+" من "+ar(list.length)+"…");if(!isSaved(s))await saveSurah(s,true)}
+  setHint(qsSaved(o)?"✓ كل السور المطلوبة محفوظة للاستماع دون إنترنت.":"تعذّر حفظ بعض السور. تحقّق من الاتصال.",!qsSaved(o));qmInfo()}
+/* the engine: a list of segments played from the surah files using the ayah timings */
+let QS=null;
+async function playQSession(it){
+  const o=it.src;show("local");qEnd=null;
+  try{await loadSurahs()}catch(e){failed("تعذّر تحميل بيانات السور. تحقّق من الاتصال.");return}
+  if(cur!==it)return;
+  const plan=[];
+  for(let s=o.fs;s<=o.ts;s++){const a1=s===o.fs?o.fa:1,a2=s===o.ts?o.ta:SURAHS[s-1].ayahs;
+    if(o.each>1)for(let a=a1;a<=a2;a++)plan.push({surah:s,from:a,to:a});else plan.push({surah:s,from:a1,to:a2})}
+  QS={it,o,plan,idx:0,count:1,round:1,loaded:0};
+  if("mediaSession" in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:it.title,artist:recName(o.rec),album:"القرآن الكريم"})}catch(e){}
+  qsPlaySeg();
+}
+async function qsPlaySeg(){
+  const S=QS;if(!S||cur!==S.it)return;const seg=S.plan[S.idx],o=S.o;
+  let m;try{m=await quranAudio(o.rec,seg.surah)}catch(e){if(cur===S.it)failed("تعذّر تحميل التلاوة. تحقّق من الاتصال.");return}
+  if(QS!==S||cur!==S.it)return;
+  const a=$("aud"),from=(m.t[seg.from-1]||[0])[0]/1000,to=(m.t[seg.to-1]||[0,0])[1]/1000;
+  $("fileT").textContent=surahName(seg.surah)+" · "+(seg.from===seg.to?"الآية "+ar(seg.from):"الآيات "+ar(seg.from)+"–"+ar(seg.to))+
+    (o.each>1?" ("+ar(S.count)+" من "+ar(o.each)+")":"")+(o.rounds!==1?" · الجولة "+ar(S.round)+(o.rounds?" من "+ar(o.rounds):""):"");
+  qEnd=null;
+  if(S.loaded!==seg.surah){
+    let url=m.url;
+    try{if(window.caches){const hit=await (await caches.open(QCACHE)).match(m.url);if(hit){if(audURL)URL.revokeObjectURL(audURL);audURL=URL.createObjectURL(await hit.blob());url=audURL}}}catch(e){}
+    if(QS!==S||cur!==S.it)return;
+    S.loaded=seg.surah;a.src=url;
+    await new Promise(res=>{const ok=()=>{a.removeEventListener("loadedmetadata",ok);res()};a.addEventListener("loadedmetadata",ok);setTimeout(ok,8000)});
+    if(QS!==S||cur!==S.it)return;
+  }
+  try{a.currentTime=from}catch(e){}
+  qEnd=to||null;
+  a.play().catch(()=>setHint("اضغط زر التشغيل في المشغّل لبدء التلاوة.",true));
+}
+function qsNext(){
+  const S=QS;if(!S||cur!==S.it)return;const o=S.o;
+  if(S.count<o.each){S.count++;qsPlaySeg();return}
+  S.count=1;S.idx++;
+  if(S.idx>=S.plan.length){
+    if(o.rounds===0||S.round<o.rounds){S.round++;S.idx=0}
+    else{QS=null;ended();return}
+  }
+  qsPlaySeg();
+}
+/* end of a segment: checked often so single ayahs stop cleanly */
+setInterval(()=>{
+  const a=$("aud");if(!cur||!qEnd||a.paused)return;
+  const k=cur.src.kind;if(k!=="quran"&&k!=="qsession")return;
+  if(a.currentTime>=qEnd-0.03){a.pause();qEnd=null;k==="qsession"?qsNext():ended()}
+},50);
+/* the panel shown at the top of the Quran playlist */
+let qmEditing=null,qmReady=false;
+function qmVal(){
+  const g=id=>+$(id).value;let o={rec:g("qmRec"),fs:g("qmFS"),fa:Math.max(1,Math.round(g("qmFA")||1)),ts:g("qmTS"),ta:Math.max(1,Math.round(g("qmTA")||1)),each:g("qmEach"),rounds:g("qmRounds")};
+  o.fa=Math.min(o.fa,SURAHS[o.fs-1].ayahs);o.ta=Math.min(o.ta,SURAHS[o.ts-1].ayahs);
+  if(o.ts<o.fs||(o.ts===o.fs&&o.ta<o.fa))[o.fs,o.fa,o.ts,o.ta]=[o.ts,o.ta,o.fs,o.fa];   /* keep mushaf order */
+  return o;
+}
+function qmInfo(){
+  if(!qmReady)return;const o=qmVal();let n=0;for(let s=o.fs;s<=o.ts;s++)n+=(s===o.ts?o.ta:SURAHS[s-1].ayahs)-(s===o.fs?o.fa:1)+1;
+  const total=o.ts-o.fs+1,saved=qsSurahs(o).filter(isSaved).length;
+  $("qmFA").max=SURAHS[o.fs-1].ayahs;$("qmTA").max=SURAHS[o.ts-1].ayahs;
+  $("qmInfo").textContent=ayahCount(n)+(total>1?" من "+ar(total)+" سور":"")+" · محفوظ على الجهاز: "+(saved===total?"كلها ✓":ar(saved)+" من "+ar(total));
+  $("qmSave").hidden=saved===total;
+  if(!qmNameDirty)$("qmName").value=qsTitle(o);
+}
+let qmNameDirty=false;
+$("qmName").addEventListener("input",()=>{qmNameDirty=!!$("qmName").value.trim();if(!qmNameDirty)qmInfo()});
+async function qmInit(){
+  if(qmReady)return;
+  try{await loadSurahs()}catch(e){$("qmInfo").textContent="تعذّر تحميل بيانات السور. تحقّق من الاتصال.";return}
+  const fill=(id,opts)=>{const el=$(id);el.textContent="";opts.forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;el.appendChild(o)})};
+  fill("qmRec",RECITERS.map(([id,n,st])=>[id,n+" · "+st]));
+  const sl=SURAHS.map(s=>[s.n,ar(s.n)+" · "+s.name]);fill("qmFS",sl);fill("qmTS",sl);
+  fill("qmEach",[[1,"لا"],[2,"×٢"],[3,"×٣"],[5,"×٥"],[7,"×٧"],[10,"×١٠"]]);
+  fill("qmRounds",[[1,"لا"],[2,"×٢"],[3,"×٣"],[5,"×٥"],[10,"×١٠"],[0,"بلا توقف"]]);
+  let last=null;try{last=JSON.parse(LS("lj-qmode")||"null")}catch(e){}
+  qmReady=true;qmSet(last||{rec:+(LS("lj-qrec")||12),fs:1,fa:1,ts:1,ta:7,each:1,rounds:1});
+}
+function qmSet(o){
+  if(!qmReady)return;["qmRec","qmFS","qmTS","qmEach","qmRounds"].forEach((id,i)=>$(id).value=[o.rec,o.fs,o.ts,o.each,o.rounds][i]);
+  $("qmFA").value=o.fa;$("qmTA").value=o.ta;qmInfo();
+}
+["qmRec","qmFS","qmTS","qmEach","qmRounds","qmFA","qmTA"].forEach(id=>$(id).addEventListener("change",()=>{
+  if(id==="qmFS"){$("qmFA").value=1;if(+$("qmTS").value<+$("qmFS").value){$("qmTS").value=$("qmFS").value}if(+$("qmTS").value===+$("qmFS").value)$("qmTA").value=SURAHS[+$("qmFS").value-1].ayahs}
+  if(id==="qmTS")$("qmTA").value=SURAHS[+$("qmTS").value-1].ayahs;
+  qmInfo();
+}));
+/* the Quran mode panel: on the Quran playlist only; ✎ on a saved range loads it here */
+function qmShowBody(on){$("qmBody").hidden=!on;$("qmToggle").textContent=on?"إخفاء":"إظهار";$("qmToggle").setAttribute("aria-expanded",String(on));LSset("lj-qmhide",on?"":"1")}
+$("qmToggle").onclick=()=>qmShowBody($("qmBody").hidden);
+function qmStopEdit(){qmEditing=null;qmNameDirty=false;$("qmAdd").textContent="＋ حفظ في القائمة";$("qmCancel").hidden=true;qmInfo()}
+$("qmCancel").onclick=qmStopEdit;
+async function openQM(){
+  quranList(true);if(tab!==QURAN_ID||page!=="list")selectTab(QURAN_ID);else render();
+  $("qmode").hidden=false;qmShowBody(true);await qmInit();
+  $("qmode").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("qmPlay").onclick=()=>{if(!qmReady)return;const o=qmVal();qmSet(o);LSset("lj-qmode",JSON.stringify(o));LSset("lj-qrec",String(o.rec));start([qmItem(o)],0)};
+$("qmSave").onclick=()=>{if(qmReady)qsSaveAll(qmVal())};
+$("qmAdd").onclick=()=>{
+  if(!qmReady)return;const o=qmVal(),q=quranList(true),link=qsLink(o);LSset("lj-qmode",JSON.stringify(o));
+  const name=$("qmName").value.trim(),title=name||qsTitle(o);
+  if(qmEditing){const r=q.items.find(x=>String(x.link).trim()===qmEditing);
+    if(r&&link!==qmEditing&&q.items.some(x=>x!==r&&String(x.link).trim()===link)){setHint("هذا المدى بالإعدادات نفسها محفوظ في القائمة.",true);return}
+    if(r){r.link=link;r.title=title}qmStopEdit();saveLists();refresh();setHint("✓ حُفظ التعديل على «"+title+"».");return}
+  if(q.items.some(x=>String(x.link).trim()===link)){setHint("هذا المدى بالإعدادات نفسها محفوظ في القائمة.",true);return}
+  q.items.push({link,title,cat:"قرآن",age:"",added:Date.now()});qmNameDirty=false;qmInfo();saveLists();refresh();setHint("✓ حُفظ «"+title+"» في قائمة القرآن. اضغطه لاحقًا للتشغيل مباشرة.");
+};
+async function qmEdit(it){
+  await openQM();if(!qmReady)return;
+  qmEditing=it.link;qmNameDirty=it.title!==qsTitle(it.src);qmSet(it.src);$("qmName").value=it.title;$("qmAdd").textContent="✓ حفظ التعديل";$("qmCancel").hidden=false;
+}
 
 /* YouTube */
 function playYt(it){
@@ -923,6 +1299,7 @@ function curList(){return LISTS.find(l=>l.id===tab)}
 const GRADS=["#7b4bb7,#d0588f","#1f7a4d,#55c08a","#ff8a3d,#ff5500","#2a6fdb,#5ec2f0","#e0457b,#ff9aa9","#b8860b,#f0c75e","#0f6b5c,#3fb8a0"];
 function paintArt(el,l){
   el.textContent="";let img="";
+  if(l.id===QURAN_ID){el.style.background="linear-gradient(135deg,#0f5132,#1f7a4d)";el.style.color="#ffd96b";el.textContent="قرآن";el.style.fontFamily="'Baloo Bhaijaan 2',Tajawal,sans-serif";return}
   if(l.id==="next"){el.style.background="linear-gradient(135deg,#ffc83d,#ff9f1c)";el.style.color="#3a2a00";el.textContent="⏭";return}
   el.style.color="";
   for(const r of l.items){const p=parseLink(r.link);if(!p)continue;
@@ -947,7 +1324,7 @@ function newCover(){
   b.append(a,t);b.onclick=()=>openName(null);return b;
 }
 function renderTabs(){
-  const core=parseLines(CORE),up=upNextList(),all=[...(up.items.length?[up]:[]),...(core.length?[{id:"core",name:"المختارات",items:core}]:[]),...LISTS];
+  const core=parseLines(CORE),up=upNextList(),qr=quranList(true),all=[...(up.items.length?[up]:[]),qr,...(core.length?[{id:"core",name:"المختارات",items:core}]:[]),...LISTS.filter(l=>l.id!==QURAN_ID)];
   const el=$("homeCovers"),had=!!el.querySelector('[data-id="next"]'),keep=el.scrollLeft;
   el.textContent="";all.forEach(l=>el.appendChild(coverEl(l)));el.appendChild(newCover());
   /* when "التالي" first appears, bring the row back to its start so it is fully visible; otherwise stay put */
@@ -1018,7 +1395,10 @@ function openListMenu(id){
   const close=()=>$("listDlg").close();
   add("▶ تشغيل الكل",()=>{close();start(filtered(),0)});
   add("🔀 تشغيل عشوائي",()=>{close();start(shuffled(filtered()),0)});
-  if(own){
+  if(id===QURAN_ID){
+    add("📖 إضافة سور",()=>{close();openQuranPicker()});
+    add("⬇ حفظ الكل للاستماع دون إنترنت",()=>{close();saveAllQuran()});
+  }else if(own){
     add("＋ إضافة رابط",()=>{close();openAdd()});
     add("✎ تغيير الاسم",()=>{close();openName(l)});
     const d=add("🗑 حذف القائمة",()=>{
@@ -1050,10 +1430,12 @@ function downloadText(name,text,ext,mime){
 function saveCount(){const n=[...$("saveList").querySelectorAll("input")].filter(c=>c.checked).length;$("saveGo").textContent="حفظ ("+ar(n)+" قائمة)";$("saveGo").disabled=!n}
 $("topBackup").onclick=()=>$("backupDlg").showModal();
 function openHelp(){$("helpVer").textContent="الإصدار "+APP_VERSION+" · "+APP_DATE;$("helpDlg").showModal()}
-$("openHelp").onclick=()=>{$("backupDlg").close();openHelp()};
 $("wHelp").onclick=openHelp;
+$("footHelp").onclick=openHelp;
+$("titleHelp").onclick=openHelp;
 $("wRestore").onclick=()=>{$("importAllFile").value="";$("importAllFile").click()};
 $("wAdd").onclick=()=>$("topAdd").click();
+$("wQuran").onclick=()=>{qOpened=true;openQM()};
 $("ver").textContent="الإصدار "+APP_VERSION+" · "+APP_DATE;
 $("exportAll").onclick=()=>{$("backupDlg").close();
   if(!LISTS.length){setHint("لا توجد قوائم لحفظها بعد.",true);return}
@@ -1151,6 +1533,7 @@ function renderAgeBtns(){
 }
 function openAdd(){
   const l=curList();if(!l)return;
+  if(l.id===QURAN_ID){openQuranPicker();return}
   $("addH").textContent="إضافة إلى «"+l.name+"»";
   $("addForm").reset();["linkMsg","addMsg"].forEach(i=>$(i).textContent="");lastAuto="";scCanon=null;expandFrom=null;exitSet();
   const cl=$("catList");cl.textContent="";
@@ -1366,9 +1749,11 @@ function shareUrl(it){
   const s=it.src;
   if(s.kind==="yt")return"https://www.youtube.com/watch?v="+s.id;
   if(s.kind==="ytlist")return"https://www.youtube.com/playlist?list="+s.list;
+  if(s.kind==="qsession")return"https://quran.com/"+s.fs+"/"+s.fa;
+  if(s.kind==="quran")return"https://quran.com/"+s.surah+(s.from?"/"+s.from+"-"+s.to:"");
   return s.url;
 }
-const siteName=it=>it.src.kind==="sc"?"ساوندكلاود":it.src.kind==="local"?"الجهاز":"يوتيوب";
+const siteName=it=>it.src.kind==="sc"?"ساوندكلاود":it.src.kind==="local"?"الجهاز":it.src.kind==="quran"||it.src.kind==="qsession"?"Quran.com":"يوتيوب";
 function pausePlayers(){try{if(yt&&ytReady)yt.pauseVideo()}catch(e){}try{if(sc)sc.pause()}catch(e){}try{$("aud").pause()}catch(e){}}
 async function openItem(it){
   let url=shareUrl(it);
@@ -1510,6 +1895,20 @@ function rowActions(it,box){
   if(cur&&cur.link!==it.link)add("⏭","تشغيل بعد الحالي",()=>playNextItem(it));
   const fv=isFav(it);add(fv?"♥":"♡",fv?"إزالة من المفضلة":"إضافة إلى المفضلة",()=>toggleFav(it),fv?"on":"",fv);
   if(it.src.kind!=="local")add("","مشاركة",()=>navigator.share?shareItem(it):openShare(it)).innerHTML=SHARE_ICON;
+  if(it.src.kind==="qsession"){
+    if(qsSaved(it.src))add("✓","كل سور المدى محفوظة على الجهاز",()=>{},"saved");
+    else add("⬇","حفظ سور المدى للاستماع دون إنترنت",()=>qsSaveAll(it.src));
+    if(own&&!it.parent)add("✎","تعديل في وضع القرآن",()=>qmEdit(it));
+  }
+  if(it.src.kind==="quran"){
+    const k=it.src.rec+"/"+it.src.surah;
+    if(qBusy.has(k))add("…","جارٍ الحفظ على الجهاز",()=>{});
+    else if(isSaved(it.src)){const d=add("✓","محفوظة للاستماع دون إنترنت (اضغط مرتين للحذف من الجهاز)",()=>{
+      if(!d.classList.contains("sure")){d.classList.add("sure");d.textContent="حذف؟";setTimeout(()=>{if(d.isConnected){d.classList.remove("sure");d.textContent="✓"}},4000);return}
+      unsaveSurah(it.src)},"saved")}
+    else add("⬇","حفظ للاستماع دون إنترنت",()=>saveSurah(it.src));
+    if(own&&!it.parent)add("✎","تغيير مدى الآيات",()=>openRange(it));
+  }
   if(own&&it.parent){
     add("🗑","إخفاء من هذه القائمة",()=>{const l=curList(),rec=l&&l.items.find(r=>String(r.link).trim()===it.parent.link);
       if(rec){rec.hide=[...(rec.hide||[]),it.link];saveLists()}refresh();
@@ -1555,13 +1954,13 @@ function showPos(pos,dur){
 }
 setInterval(()=>{
   if(!cur)return;
-  if(cur.src.kind==="local"){const a=$("aud");showPos(a.currentTime||0,isFinite(a.duration)?a.duration:0)}
+  if(isAud(cur.src.kind)){const a=$("aud");showPos(a.currentTime||0,isFinite(a.duration)?a.duration:0)}
   else if(cur.src.kind==="sc"){if(sc)try{sc.getPosition(p=>sc.getDuration(d=>{if(cur&&cur.src.kind==="sc")showPos(p/1000,d/1000)}))}catch(e){}}
   else if(yt&&ytReady)try{showPos(yt.getCurrentTime(),yt.getDuration())}catch(e){}
 },500);
 function togglePlay(){
   if(!cur){start(filtered(),0);return}
-  if(cur.src.kind==="local"){const a=$("aud");a.paused?a.play().catch(()=>{}):a.pause()}
+  if(isAud(cur.src.kind)){const a=$("aud");a.paused?a.play().catch(()=>{}):a.pause()}
   else if(cur.src.kind==="sc"){if(sc)sc.isPaused(p=>{p?sc.play():sc.pause()})}
   else if(yt&&ytReady){const st=yt.getPlayerState();st===1||st===3?yt.pauseVideo():yt.playVideo()}
 }
@@ -1570,7 +1969,7 @@ $("pbPrev").onclick=()=>{errRun=0;prev()};$("pbNext").onclick=()=>{errRun=0;next
 $("pbSeek").oninput=()=>{seeking=true;$("pbTime").textContent=fmtT($("pbSeek").value/1000*pbDur)+" \u200E/\u200E "+fmtT(pbDur)};
 $("pbSeek").onchange=()=>{
   const sec=$("pbSeek").value/1000*pbDur;seeking=false;if(!cur||!pbDur)return;
-  if(cur.src.kind==="local")$("aud").currentTime=sec;else if(cur.src.kind==="sc"){if(sc)sc.seekTo(sec*1000)}else if(yt&&ytReady)yt.seekTo(sec,true);
+  if(isAud(cur.src.kind))$("aud").currentTime=sec;else if(cur.src.kind==="sc"){if(sc)sc.seekTo(sec*1000)}else if(yt&&ytReady)yt.seekTo(sec,true);
 };
 /* space bar = play/pause (when not typing) */
 document.addEventListener("keydown",e=>{
@@ -1591,7 +1990,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.class
 /* Continue with the next list when one ends */
 function listOrder(){return["core",...LISTS.map(l=>l.id)]}
 function playNextList(){
-  const ids=listOrder();
+  const ids=listOrder().filter(x=>x!==QURAN_ID);if(queueTab===QURAN_ID)return false;
   for(let i=ids.indexOf(queueTab)+1;i<ids.length;i++){
     selectTab(ids[i]);const q=filtered();
     if(q.length){const name=ids[i]==="core"?"المختارات":(curList()||{}).name;start(q,0);setHint("⤵ ننتقل إلى قائمة «"+name+"».");return true}
@@ -1642,7 +2041,7 @@ $("sleepBtn").onclick=()=>{
   $("sleepDlg").showModal();
 };
 
-loadLists();tab=LS("lj-tab")||"core";
+loadLists();quranList(true);tab=LS("lj-tab")||"core";
 if(tab==="core"&&!parseLines(CORE).length&&LISTS.length)tab=LISTS[0].id;
 showRep();refresh();
 chain=!!LS("lj-chain");showChain();showSleep();updateDockH();
