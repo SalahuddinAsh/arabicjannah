@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="لغة الجنة">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700&family=Tajawal:wght@400;500;700&family=Amiri+Quran&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm, gentle, for children and their parents
    IDEA: a familiar music app: covers for lists, a docked player, four tabs at the bottom
@@ -171,6 +171,28 @@ body.mine .mine-only{display:inline-flex!important}
 .qrange{background:var(--chip);border-radius:14px;padding:10px 12px;display:grid;gap:6px}
 .qr2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .qrange small{color:var(--muted)}
+.aydlg .dlg{gap:10px}
+.aydlg h3{margin:0}
+.aydlg #aySub{margin:2px 0 0}
+.ayends{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ayends button{display:grid;gap:0;justify-items:center;padding:6px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.ayends small{font-size:13px;color:var(--muted)}
+.ayends b{font-size:24px;line-height:1.3}
+.ayends button[aria-pressed=true]{border-color:var(--leaf);background:var(--chip)}
+.ayends button[aria-pressed=true] small{color:var(--leaf);font-weight:700}
+.wheel{--rh:74px;--pad:2;position:relative;height:calc(var(--rh)*(var(--pad)*2 + 1));overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;border-radius:16px;background:var(--bg);scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent)}
+.wheel::-webkit-scrollbar{display:none}
+.wheel ol{list-style:none;margin:0;padding:calc(var(--rh)*var(--pad)) 0}
+.wheel li{height:var(--rh);scroll-snap-align:center;display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:center;padding:0 10px 0 12px;cursor:pointer;color:var(--muted);transition:color .1s}
+.wheel li .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;border:1.5px solid var(--line)}
+.wheel li .tx{font-family:"Amiri Quran","Amiri",serif;font-size:18px;line-height:34px;max-height:68px;padding-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.wheel li.in .n{background:var(--chip);border-color:var(--leaf);color:var(--leaf)}
+.wheel li.on{color:var(--ink)}
+.wheel li.on .n{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.wheel .band{position:sticky;top:calc(var(--rh)*var(--pad));height:var(--rh);margin-bottom:calc(var(--rh)*-1);border-block:2px solid var(--leaf);background:color-mix(in srgb,var(--leaf) 9%,transparent);pointer-events:none;border-radius:12px}
+@media(max-height:740px){.wheel{--pad:1}}
+.ayinfo{text-align:center;margin:0;font-weight:700;color:var(--ink)}
 .installbtn{grid-column:1/-1;display:grid;gap:2px;justify-items:center;min-height:64px;padding:10px;border:2px dashed color-mix(in srgb,var(--leaf) 55%,var(--line));border-radius:18px;background:transparent;color:var(--ink);cursor:pointer}
 .installbtn b{font-size:16px;color:var(--leaf2)}.installbtn span{font-size:13px;color:var(--muted)}
 .installbtn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
@@ -190,8 +212,18 @@ body.mine .mine-only{display:inline-flex!important}
 .qmode select,.qmode input{min-height:44px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff1a;color:#fff;padding:0 10px;font-size:16px;width:100%}
 .qmode option{color:#10261a;background:#fff}
 .qml{display:grid;gap:4px;font-size:13px;color:#d9efe2}
-.qmrow{display:grid;grid-template-columns:30px minmax(0,1fr) 86px;gap:8px;align-items:center}
-.qmrow span{font-weight:700;color:#d9efe2}
+.qsegs{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:48vh;overflow:auto}
+.qseg{display:grid;grid-template-columns:minmax(0,1fr) auto 38px;gap:5px;align-items:center;background:#ffffff12;border-radius:12px;padding:5px 8px 5px 5px}
+.qseg .qsn{display:grid;line-height:1.3;min-width:0}
+.qseg .qsn b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qseg .qsn small{font-size:12px;color:#d9efe2}
+.qseg .qsn small button{background:none;border:0;color:#ffd96b;font:inherit;font-weight:700;padding:0 4px;cursor:pointer;text-decoration:underline}
+.qseg .qrng{min-height:40px;min-width:76px;padding:0 12px;border-radius:12px;border:1px solid #ffffff55;background:#ffffff1f;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.qseg .x{min-height:38px;border-radius:10px;border:1px solid #ffffff40;background:none;color:#fff;cursor:pointer;font-size:15px}
+.qsegs .empty{color:#d9efe2;font-size:14px;padding:6px 2px}
+.qmlh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#d9efe2}
+.qmadd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qmadd .btn{background:#ffffff1f;color:#fff;border-color:#ffffff40}
 .qmrow2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .qmode .note{color:#d9efe2;margin:0}
 .qmode input::placeholder{color:#ffffff99}
@@ -323,6 +355,14 @@ dialog::backdrop{background:#06140dcc}
 .dlg .msg{font-size:14px;min-height:1.4em;margin:0}
 .ok{color:var(--leaf)}.bad{color:#c0392b}
 .dlg [hidden]{display:none!important}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modes .chip{padding:0 8px}
+.filebox{display:grid;gap:8px}
+.flist{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:42vh;overflow:auto}
+.flist li{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:6px;align-items:center}
+.flist li small{grid-column:1/-1;font-size:12px;color:var(--muted);margin-top:-4px;overflow-wrap:anywhere}
+.flist li small.have{color:#c0392b}
+.flist .x{min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px}
 .setbox{border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:6px}
 .sethead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;font-size:14px}
 .setlist{list-style:none;margin:0;padding:0;max-height:40vh;overflow:auto;display:grid;gap:2px}
@@ -370,9 +410,10 @@ dialog::backdrop{background:#06140dcc}
         <div class="qmhead"><b id="qmH">📖 وضع القرآن</b><button type="button" class="mini" id="qmToggle" aria-expanded="true">إخفاء</button></div>
         <div class="qmbody" id="qmBody">
           <label class="qml">القارئ<select id="qmRec"></select></label>
-          <div class="qmrow"><span>من</span><select id="qmFS" aria-label="من سورة"></select><input id="qmFA" type="number" min="1" inputmode="numeric" aria-label="من الآية"></div>
-          <div class="qmrow"><span>إلى</span><select id="qmTS" aria-label="إلى سورة"></select><input id="qmTA" type="number" min="1" inputmode="numeric" aria-label="إلى الآية"></div>
-          <div class="qmrow2"><label class="qml">كرّر كل آية<select id="qmEach"></select></label><label class="qml">كرّر المدى<select id="qmRounds"></select></label></div>
+          <div class="qmlh"><span>السور والآيات (تُتلى بهذا الترتيب)</span><button type="button" class="mini" id="qmClear">مسح الكل</button></div>
+          <ul class="qsegs" id="qmSegs" aria-label="السور المختارة"></ul>
+          <div class="qmadd"><button type="button" class="btn" id="qmPick">＋ إضافة سور</button><button type="button" class="mini" id="qmRev">⇅ عكس الترتيب</button></div>
+          <div class="qmrow2"><label class="qml">كرّر كل آية<select id="qmEach"></select></label><label class="qml">كرّر الكل<select id="qmRounds"></select></label></div>
           <label class="qml">اسم المدى (مقترح، يمكنك تغييره مثل «حفظ أحمد»)<input id="qmName" maxlength="40"></label>
           <p class="note" id="qmInfo"></p>
           <div class="qmbtns"><button type="button" class="btn main" id="qmPlay">▶ تشغيل</button><button type="button" class="btn" id="qmSave">⬇ حفظ على الجهاز</button><button type="button" class="btn" id="qmAdd">＋ حفظ في القائمة</button><button type="button" class="btn" id="qmCancel" hidden>إلغاء التعديل</button></div>
@@ -451,7 +492,7 @@ dialog::backdrop{background:#06140dcc}
 </div></dialog>
 
 <dialog id="addToDlg"><div class="dlg">
-  <h3>＋ إضافة رابط إلى…</h3>
+  <h3>＋ إضافة إلى…</h3>
   <div class="plist" id="addToList"></div>
   <div class="row"><button class="btn" type="button" data-close>إغلاق</button></div>
 </div></dialog>
@@ -500,7 +541,7 @@ dialog::backdrop{background:#06140dcc}
     <ul>
       <li>غلاف «القرآن الكريم» أول الصف. اضغط ＋ أو اضغط الغلاف مطولًا ثم «إضافة سور»: اختر القارئ، وابحث عن السورة أو استخدم «جزء عمّ» و«قصار السور»، وحدّد سورة أو أكثر.</li>
       <li>عند تحديد سورة واحدة يمكنك اختيار مدى من الآيات (من آية إلى آية).</li>
-      <li><b>وضع القرآن</b> أعلى قائمة القرآن: اختر من سورة وآية إلى سورة وآية (ولو امتد عبر عدة سور)، وكرّر كل آية أو المدى كله، ثم ▶. «＋ حفظ في القائمة» يحفظه صفًّا تشغّله لاحقًا بضغطة واحدة مع إعدادات التكرار، ويمكنك تسميته (مثلًا «حفظ أحمد الجديد» و«مراجعة مريم») ليناسب كل طفل. ✎ عليه يعيده إلى اللوحة للتعديل.</li>
+      <li><b>وضع القرآن</b> أعلى قائمة القرآن: اضغط «＋ إضافة سور» واختر سورة أو أكثر، متتالية أو متفرقة، ثم اضغط زر الآيات بجانب كل سورة واختر أول آية وآخر آية بتمرير العجلة، ويظهر نص كل آية (أو اتركها كاملة)، ورتّبها كما تريد. كرّر كل آية أو المدى كله، ثم ▶. «＋ حفظ في القائمة» يحفظه صفًّا تشغّله لاحقًا بضغطة واحدة مع إعدادات التكرار، ويمكنك تسميته (مثلًا «حفظ أحمد الجديد» و«مراجعة مريم») ليناسب كل طفل. ✎ عليه يعيده إلى اللوحة للتعديل.</li>
       <li>✎ يغيّر مدى الآيات للسورة نفسها (مثلًا كلما حفظ الطفل آيات جديدة).</li>
       <li>⬇ يحفظ السورة كاملة على الجهاز مرة واحدة، و✓ تعني أنها محفوظة؛ كل مدى من السورة نفسها يستخدم الملف نفسه.</li>
     </ul>
@@ -525,27 +566,30 @@ dialog::backdrop{background:#06140dcc}
 </div></dialog>
 
 <dialog id="quranDlg"><div class="dlg">
-  <h3>📖 إضافة سور</h3>
-  <label>القارئ<select id="qRec"></select></label>
+  <h3 id="qDlgH">📖 إضافة سور</h3>
+  <label id="qRecWrap">القارئ<select id="qRec"></select></label>
   <input class="search qsearch" id="qSearch" type="search" placeholder="ابحث باسم السورة أو رقمها" aria-label="بحث عن سورة">
   <div class="chips"><button type="button" class="chip" id="qJuz">جزء عمّ</button><button type="button" class="chip" id="qShort">قصار السور</button><button type="button" class="chip" id="qNone">إلغاء التحديد</button></div>
   <div class="qlist" id="qList" role="group" aria-label="السور"></div>
   <div class="qrange" id="qRange" hidden>
     <b id="qRangeName"></b>
-    <div class="qr2"><label>من الآية<input id="qFrom" type="number" min="1" inputmode="numeric"></label><label>إلى الآية<input id="qTo" type="number" min="1" inputmode="numeric"></label></div>
-    <small>اتركها كما هي لتشغيل السورة كاملة. يمكنك تغييرها لاحقًا بزر ✎ دون تحميل جديد.</small>
+    <input type="hidden" id="qFrom"><input type="hidden" id="qTo">
+    <button type="button" class="btn" id="qRangeBtn"></button>
+    <small>اتركها كاملة أو اختر الآيات. يمكنك تغييرها لاحقًا بزر ✎ دون تحميل جديد.</small>
   </div>
   <p class="msg" id="qMsg"></p>
   <div class="row"><button class="btn main" type="button" id="qGo" disabled>اختر سورة أو أكثر</button><button class="btn" type="button" data-close>إغلاق</button></div>
 </div></dialog>
 
-<dialog id="rangeDlg"><div class="dlg">
-  <h3 id="rangeH"></h3>
-  <p class="note" id="rangeSub"></p>
-  <div class="qr2"><label>من الآية<input id="rFrom" type="number" min="1" inputmode="numeric"></label><label>إلى الآية<input id="rTo" type="number" min="1" inputmode="numeric"></label></div>
-  <button type="button" class="mini" id="rWhole">السورة كاملة</button>
-  <p class="msg" id="rMsg"></p>
-  <div class="row"><button class="btn main" type="button" id="rSave">حفظ</button><button class="btn" type="button" data-close>إغلاق</button></div>
+<dialog id="ayahDlg" class="aydlg"><div class="dlg">
+  <div><h3 id="ayH"></h3><p class="note" id="aySub"></p></div>
+  <div class="ayends" role="group" aria-label="طرفا المدى">
+    <button type="button" id="ayF" aria-pressed="true"><small>من الآية</small><b></b></button>
+    <button type="button" id="ayT" aria-pressed="false"><small>إلى الآية</small><b></b></button>
+  </div>
+  <div class="wheel" id="ayWheel" tabindex="0" aria-label="مرّر لاختيار الآية"><div class="band" aria-hidden="true"></div><ol id="ayList"></ol></div>
+  <p class="note ayinfo" id="ayInfo"></p>
+  <div class="row"><button class="btn main" type="button" id="ayOk">تم</button><button class="btn" type="button" id="ayWhole">السورة كاملة</button><button class="btn" type="button" data-close>إلغاء</button></div>
 </div></dialog>
 
 <dialog id="installDlg"><div class="dlg">
@@ -567,11 +611,22 @@ dialog::backdrop{background:#06140dcc}
   <div class="row"><button class="btn main" type="submit">حفظ</button><button class="btn" type="button" data-close>إلغاء</button></div>
 </form></dialog>
 
+<dialog id="itemNameDlg"><form class="dlg" id="itemNameForm">
+  <h3>تغيير الاسم</h3>
+  <label>الاسم<input id="fItemName" required maxlength="120" dir="auto"></label>
+  <div class="row"><button class="btn main" type="submit">حفظ</button><button class="btn" type="button" data-close>إلغاء</button></div>
+</form></dialog>
+
 <dialog id="addDlg"><form class="dlg" id="addForm">
   <h3 id="addH">إضافة</h3>
-  <label>الرابط (يوتيوب أو ساوندكلاود)<input id="fLink" type="url" inputmode="url" placeholder="الصق الرابط هنا" required dir="ltr"></label>
+  <div class="modes" id="addModes" role="group" aria-label="نوع الإضافة"><button type="button" class="chip" data-m="link" aria-pressed="true">🔗 رابط</button><button type="button" class="chip" data-m="file" aria-pressed="false">🎵 ملف من الجهاز</button></div>
+  <label id="linkWrap">الرابط (يوتيوب أو ساوندكلاود)<input id="fLink" type="url" inputmode="url" placeholder="الصق الرابط هنا" required dir="ltr"></label>
   <p class="msg" id="linkMsg"></p>
-  <button type="button" class="btn" id="addFiles">🎵 ملفات صوتية من الجهاز</button>
+  <div class="filebox" id="fileWrap" hidden>
+    <button type="button" class="btn" id="addFiles">🎵 اختر ملفات صوتية</button>
+    <ul class="flist" id="fList"></ul>
+    <small class="note" id="fNote">تبقى الملفات في مكانها على جهازك، ويحفظ التطبيق أسماءها فقط. يمكنك تعديل الاسم قبل الحفظ.</small>
+  </div>
   <input type="file" id="filePick" accept="audio/*,.mp3,.m4a,.aac,.ogg,.oga,.opus,.wav,.flac" multiple hidden>
   <div class="setbox" id="setBox" hidden>
     <div class="sethead"><b id="setInfo"></b><span><button type="button" class="mini" id="setAll">تحديد الكل</button><button type="button" class="mini" id="setNone">إلغاء الكل</button></span></div>
@@ -615,9 +670,8 @@ function toLines(recs){
 function parseLink(raw){
   let s=String(raw||"").trim();if(!s)return null;
   /* an audio file on this device: only its size and name are kept */
-  const qs=s.match(/^qsession:(\d+)\/(\d{1,3}):(\d+)-(\d{1,3}):(\d+)\/(\d+)\/(\d+)$/);
-  if(qs){const o={kind:"qsession",rec:+qs[1],fs:+qs[2],fa:+qs[3],ts:+qs[4],ta:+qs[5],each:Math.min(Math.max(+qs[6],1),20),rounds:Math.min(+qs[7],50)};
-    if(o.fs<1||o.ts>114||o.ts<o.fs)return null;return o}
+  const qs=s.match(/^qsession:(\d+)\/([0-9:,e-]+)\/(\d+)\/(\d+)$/);
+  if(qs){const segs=qsParseSegs(qs[2]);if(!segs)return null;return{kind:"qsession",rec:+qs[1],segs,each:Math.min(Math.max(+qs[3],1),20),rounds:Math.min(+qs[4],50)}}
   const qm=s.match(/^quran:(\d+)\/(\d{1,3})(?:\/(\d+)-(\d+))?$/);
   if(qm){const surah=+qm[2];if(surah<1||surah>114)return null;return{kind:"quran",rec:+qm[1],surah,from:qm[3]?+qm[3]:0,to:qm[4]?+qm[4]:0}}
   const lm=s.match(/^local:(\d+)\/(.+)$/);
@@ -661,7 +715,7 @@ function linkKey(link){
   if(p.kind==="yt")return"yt:"+p.id;
   if(p.kind==="ytlist")return"ytl:"+p.list;
   if(p.kind==="local")return"f:"+p.key;
-  if(p.kind==="qsession")return"qs:"+p.rec+"/"+p.fs+":"+p.fa+"-"+p.ts+":"+p.ta+"/"+p.each+"/"+p.rounds;
+  if(p.kind==="qsession")return"qs:"+qsLink(p).slice(9);
   if(p.kind==="quran")return"q:"+p.rec+"/"+p.surah+(p.from?"/"+p.from+"-"+p.to:"");
   return"sc:"+p.url.toLowerCase();
 }
@@ -743,13 +797,13 @@ function thumb(it){
     i.src="https://i.ytimg.com/vi/"+encodeURIComponent(it.src.id)+"/mqdefault.jpg";d.appendChild(i)}
   else if(it.src.kind==="sc"){d.classList.add("sc");d.textContent=it.src.set?"قائمة ساوندكلاود":"ساوندكلاود"}
   else if(it.src.kind==="quran"){d.classList.add("qr");d.textContent=ar(it.src.surah)}
-  else if(it.src.kind==="qsession"){d.classList.add("qr","qrs");d.textContent=it.src.fs===it.src.ts?ar(it.src.fs):ar(it.src.fs)+"–"+ar(it.src.ts)}
+  else if(it.src.kind==="qsession"){d.classList.add("qr","qrs");const g=it.src.segs;d.textContent=qsSurahs(it.src).length===1?ar(g[0].s):ar(g[0].s)+"–"+ar(g[g.length-1].s)}
   else if(it.src.kind==="local"){d.classList.add("lf");d.textContent=fileMap.has(it.src.key)?"♪ ملف":"♪ ملف ·"}
   else{d.classList.add("pl");d.textContent="قائمة يوتيوب"}
   return d;
 }
 /* version shown at the bottom and in the guide (change when publishing a new version) */
-const APP_VERSION="٣",APP_DATE="٢٠٢٦-١١-٣٠";
+const APP_VERSION="٤",APP_DATE="٢٠٢٦-١٢-٠١";
 /* first visit: nothing to show yet, so explain how to start */
 let qOpened=false;
 const isEmptyStart=()=>!parseLines(CORE).length&&!LISTS.some(l=>l.items.length);
@@ -934,17 +988,47 @@ $("relinkGo").onclick=async()=>{
     navigator.mediaSession.setActionHandler("previoustrack",()=>{errRun=0;prev()});
   }catch(e){}
 })();
-/* "🎵" in the add window: add files to this list, keeping only their names */
+/* the add window has two modes: a link, or audio files from this device (picked, renamed, then saved; only names are kept) */
+let addMode="link",picked=[];
+function setAddMode(m){
+  addMode=m;if(!$("addModes").hidden)LSset("lj-addmode",m);
+  document.querySelectorAll("#addModes .chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===m)));
+  const f=m==="file";$("linkWrap").hidden=f;$("linkMsg").hidden=f;$("fLink").required=!f;
+  if(f){exitSet();$("titleWrap").hidden=true}else $("titleWrap").hidden=!!setMode;
+  $("fileWrap").hidden=!f;$("addMsg").textContent="";renderPicked();
+  if(!f&&!matchMedia("(pointer:coarse)").matches)$("fLink").focus();
+}
+document.querySelectorAll("#addModes .chip").forEach(b=>b.onclick=()=>setAddMode(b.dataset.m));
+function renderPicked(){
+  const ul=$("fList");ul.textContent="";const l=curList();
+  const have=new Set(l?l.items.map(r=>linkKey(String(r.link).trim())):[]);
+  picked.forEach((p,i)=>{
+    const li=document.createElement("li");
+    const inp=document.createElement("input");inp.value=p.title;inp.maxLength=120;inp.dir="auto";inp.setAttribute("aria-label","اسم الملف "+p.file.name);
+    inp.oninput=()=>{p.title=inp.value};
+    const x=document.createElement("button");x.type="button";x.className="x";x.textContent="✕";x.setAttribute("aria-label","إزالة "+p.file.name);
+    x.onclick=()=>{picked.splice(i,1);renderPicked()};
+    const sm=document.createElement("small");p.dup=have.has(linkKey("local:"+fileKey(p.file)));
+    sm.textContent=p.dup?"موجود في القائمة · "+p.file.name:p.file.name;if(p.dup)sm.className="have";
+    li.append(inp,x,sm);ul.appendChild(li);
+  });
+  $("addFiles").textContent=picked.length?"＋ اختر ملفات أخرى":"🎵 اختر ملفات صوتية";
+  if(addMode==="file"){const n=picked.filter(p=>!p.dup).length;$("saveBtn").textContent=n>1?"حفظ ("+ar(n)+" ملفات)":"حفظ";$("saveBtn").disabled=!n}
+}
 $("addFiles").onclick=async()=>{
-  const l=curList();if(!l)return;
   const got=await pickFiles();if(!got.length)return;linkPicked(got);
-  const have=new Set(l.items.map(r=>linkKey(String(r.link).trim())));let n=0;
-  const catV=$("fCat").value.trim(),ageV=fAgeVal||"لكل الأعمار";
-  got.forEach(({file})=>{const link="local:"+fileKey(file);if(have.has(linkKey(link)))return;have.add(linkKey(link));
-    l.items.push({link,title:file.name.replace(/\.[^.]+$/,""),cat:catV,age:ageV,added:Date.now()});n++});
-  saveLists();refresh();
-  const msg=$("addMsg");msg.textContent=n?"✓ أُضيف "+ar(n)+" ملف إلى «"+l.name+"».":"هذه الملفات موجودة في القائمة.";msg.className="msg "+(n?"ok":"bad");
+  const seen=new Set(picked.map(p=>fileKey(p.file)));
+  got.forEach(({file})=>{if(seen.has(fileKey(file)))return;seen.add(fileKey(file));picked.push({file,title:file.name.replace(/\.[^.]+$/,"").replace(/[_]+/g," ").trim()})});
+  $("addMsg").textContent="";renderPicked();
 };
+function saveFiles(){
+  const l=curList();if(!l)return;
+  const catV=$("fCat").value.trim(),ageV=fAgeVal||"لكل الأعمار",have=new Set(l.items.map(r=>linkKey(String(r.link).trim())));let n=0;
+  picked.forEach(p=>{const link="local:"+fileKey(p.file);if(have.has(linkKey(link)))return;have.add(linkKey(link));
+    l.items.push({link,title:(p.title.trim()||p.file.name.replace(/\.[^.]+$/,"")).slice(0,120),cat:catV,age:ageV,added:Date.now()});n++});
+  picked=[];saveLists();refresh();renderPicked();
+  const msg=$("addMsg");msg.textContent=n?"✓ أُضيف "+(n===1?"ملف واحد":ar(n)+" ملفات")+" إلى «"+l.name+"».":"هذه الملفات موجودة في القائمة.";msg.className="msg "+(n?"ok":"bad");
+}
 
 /* ================= القرآن الكريم =================
    Audio + per-ayah timings come from Quran.com's free service (api.qurancdn.com / quranicaudio.com).
@@ -1026,33 +1110,80 @@ async function playQuran(it){
 }
 /* ✎ change the ayah range of an existing surah (the saved file stays the same) */
 let rangeFor=null;
-async function openRange(it){
-  rangeFor=it;try{await loadSurahs()}catch(e){setHint("تعذّر تحميل بيانات السور. تحقّق من الاتصال.",true);return}
-  const s=SURAHS[it.src.surah-1];
-  $("rangeH").textContent="سورة "+s.name;$("rangeSub").textContent=recName(it.src.rec)+" · "+ayahCount(s.ayahs);
-  $("rFrom").max=$("rTo").max=s.ayahs;$("rFrom").value=it.src.from||1;$("rTo").value=it.src.to||s.ayahs;
-  $("rMsg").textContent="";$("rangeDlg").showModal();
+/* ayah text (Quran.com), kept on the device after the first look */
+const ayTextMem=new Map();
+async function ayahTexts(sn){
+  if(ayTextMem.has(sn))return ayTextMem.get(sn);
+  const url="https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number="+sn;let r=null;
+  try{if(window.caches){const c=await caches.open("lj-quran-text");r=await c.match(url);
+    if(!r){const f=await fetch(url);if(f.ok){await c.put(url,f.clone());r=f}}}else r=await fetch(url)}catch(e){r=null}
+  if(!r||!r.ok)return null;
+  try{const j=await r.json(),a=j.verses.map(v=>String(v.text_uthmani||"").trim());ayTextMem.set(sn,a);return a}catch(e){return null}
 }
-$("rWhole").onclick=()=>{if(!rangeFor)return;$("rFrom").value=1;$("rTo").value=SURAHS[rangeFor.src.surah-1].ayahs};
-$("rSave").onclick=()=>{
-  const it=rangeFor,l=curList();if(!it||!l)return;
-  const n=SURAHS[it.src.surah-1].ayahs;let f=Math.round(+$("rFrom").value||1),t=Math.round(+$("rTo").value||n);
-  f=Math.min(Math.max(f,1),n);t=Math.min(Math.max(t,f),n);
-  const link="quran:"+it.src.rec+"/"+it.src.surah+(f>1||t<n?"/"+f+"-"+t:"");
-  if(link===it.link){$("rangeDlg").close();return}
-  if(l.items.some(r=>String(r.link).trim()===link)){$("rMsg").textContent="هذا المدى موجود في القائمة.";$("rMsg").className="msg bad";return}
-  const rec=l.items.find(r=>String(r.link).trim()===it.link);if(!rec)return;
-  rec.link=link;saveLists();$("rangeDlg").close();
+/* the wheel: pick the first and last ayah by scrolling, like a clock wheel */
+let AY=null;
+function pickAyahs(sn,f,t,sub){
+  const n=surahLen(sn);if(!n)return Promise.resolve(null);
+  return new Promise(res=>{
+    AY={sn,n,f:Math.min(Math.max(f||1,1),n),t:Math.min(Math.max(t||n,1),n),end:"f",res,lock:false};
+    if(AY.t<AY.f)AY.t=AY.f;
+    $("ayH").textContent="سورة "+surahName(sn);$("aySub").textContent=sub||ayahCount(n);
+    const ol=$("ayList");ol.textContent="";
+    for(let i=1;i<=n;i++){const li=document.createElement("li");li.dataset.a=i;
+      const c=document.createElement("span");c.className="n";c.textContent=ar(i);
+      const tx=document.createElement("span");tx.className="tx";tx.textContent="الآية "+ar(i);
+      li.append(c,tx);li.onclick=()=>ayGo(i,true);ol.appendChild(li)}
+    ayahTexts(sn).then(a=>{if(!a||!AY||AY.sn!==sn)return;[...ol.children].forEach((li,i)=>{if(a[i])li.lastChild.textContent=a[i]})});
+    $("ayahDlg").showModal();ayEnd("f");
+  });
+}
+const ayRow=()=>parseFloat(getComputedStyle($("ayWheel")).getPropertyValue("--rh"))||74;
+function ayGo(i,smooth){const w=$("ayWheel");w.scrollTo({top:(i-1)*ayRow(),behavior:smooth?"smooth":"instant"})}
+function ayEnd(e){
+  if(!AY)return;AY.end=e;$("ayF").setAttribute("aria-pressed",String(e==="f"));$("ayT").setAttribute("aria-pressed",String(e==="t"));
+  AY.lock=true;ayGo(AY[e],false);requestAnimationFrame(()=>{AY&&(AY.lock=false)});ayPaint();
+}
+function ayPaint(){
+  if(!AY)return;const {f,t,n}=AY;
+  $("ayF").querySelector("b").textContent=ar(f);$("ayT").querySelector("b").textContent=ar(t);
+  $("ayInfo").textContent=f===1&&t===n?"السورة كاملة · "+ayahCount(n):ayahCount(t-f+1);
+  const cur=AY[AY.end];
+  [...$("ayList").children].forEach((li,i)=>{const a=i+1;li.classList.toggle("in",a>=f&&a<=t);li.classList.toggle("on",a===cur)});
+}
+$("ayWheel").addEventListener("scroll",()=>{
+  if(!AY||AY.lock)return;
+  const i=Math.min(Math.max(Math.round($("ayWheel").scrollTop/ayRow())+1,1),AY.n);
+  if(AY[AY.end]===i)return;AY[AY.end]=i;
+  if(AY.end==="f"&&AY.t<i)AY.t=i;if(AY.end==="t"&&AY.f>i)AY.f=i;ayPaint();
+},{passive:true});
+$("ayWheel").addEventListener("keydown",e=>{if(!AY)return;const d=e.key==="ArrowDown"?1:e.key==="ArrowUp"?-1:0;if(!d)return;e.preventDefault();ayGo(Math.min(Math.max(AY[AY.end]+d,1),AY.n),true)});
+$("ayF").onclick=()=>ayEnd("f");$("ayT").onclick=()=>ayEnd("t");
+$("ayWhole").onclick=()=>{if(!AY)return;AY.f=1;AY.t=AY.n;ayEnd(AY.end)};
+$("ayOk").onclick=()=>{const A=AY;AY=null;$("ayahDlg").close();if(A)A.res({f:A.f,t:A.t})};
+$("ayahDlg").addEventListener("close",()=>{if(AY){const A=AY;AY=null;A.res(null)}});
+const rangeLabel=(f,t,n)=>f<=1&&t>=n?"السورة كاملة":f===t?"الآية "+ar(f):"الآيات "+ar(f)+"–"+ar(t);
+/* ✎ on a surah row: change its ayahs with the wheel (same audio file, nothing new to download) */
+async function openRange(it){
+  try{await loadSurahs()}catch(e){setHint("تعذّر تحميل بيانات السور. تحقّق من الاتصال.",true);return}
+  const sn=it.src.surah,n=SURAHS[sn-1].ayahs;
+  const r=await pickAyahs(sn,it.src.from||1,it.src.to||n,recName(it.src.rec));if(!r)return;
+  const l=curList();if(!l)return;const {f,t}=r;
+  const link="quran:"+it.src.rec+"/"+sn+(f>1||t<n?"/"+f+"-"+t:"");
+  if(link===it.link)return;
+  if(l.items.some(x=>String(x.link).trim()===link)){setHint("هذا المدى موجود في القائمة.",true);return}
+  const rec=l.items.find(x=>String(x.link).trim()===it.link);if(!rec)return;
+  rec.link=link;saveLists();
   const playing=cur&&cur.link===it.link;
   if(playing){cur.link=link;cur.src=parseLink(link);play()}
   refresh();
-  setHint(f===1&&t===n?"✓ سورة "+SURAHS[it.src.surah-1].name+" كاملة.":"✓ الآيات "+ar(f)+"–"+ar(t)+" من سورة "+SURAHS[it.src.surah-1].name+".");
-};
+  setHint(f===1&&t===n?"✓ سورة "+SURAHS[sn-1].name+" كاملة.":"✓ الآيات "+ar(f)+"–"+ar(t)+" من سورة "+SURAHS[sn-1].name+".");
+}
 
 /* the picker: reciter, search, quick groups, tick surahs, optional ayah range */
-const qSel=new Set();
-async function openQuranPicker(){
-  quranList(true);if(tab!==QURAN_ID)selectTab(QURAN_ID);
+const qSel=new Set();let qForQM=false;
+async function openQuranPicker(forQM){
+  qForQM=forQM===true;$("qRecWrap").hidden=qForQM;$("qDlgH").textContent=qForQM?"📖 اختر السور (متتالية أو متفرقة)":"📖 إضافة سور";
+  quranList(true);if(!qForQM&&tab!==QURAN_ID)selectTab(QURAN_ID);
   qSel.clear();$("qSearch").value="";$("qMsg").textContent="";$("qMsg").className="msg";
   const sel=$("qRec");if(!sel.options.length)RECITERS.forEach(([id,n,st])=>{const o=document.createElement("option");o.value=id;o.textContent=n+" · "+st;sel.appendChild(o)});
   sel.value=LS("lj-qrec")||"12";
@@ -1075,17 +1206,23 @@ function renderQList(){
   qCount();
 }
 function qCount(){
-  const n=qSel.size;$("qGo").textContent=n?"إضافة ("+ar(n)+(n===1?" سورة)":" سور)"):"اختر سورة أو أكثر";$("qGo").disabled=!n;
-  const one=n===1?SURAHS[[...qSel][0]-1]:null;$("qRange").hidden=!one;
-  if(one){const f=$("qFrom"),t=$("qTo");f.max=t.max=one.ayahs;$("qRangeName").textContent="سورة "+one.name+" ("+ayahCount(one.ayahs)+")";
-    if(f.dataset.s!==String(one.n)){f.dataset.s=String(one.n);f.value=1;t.value=one.ayahs}}
+  const n=qSel.size;$("qGo").textContent=n?"إضافة ("+surahCount(n)+")":"اختر سورة أو أكثر";$("qGo").disabled=!n;
+  const one=n===1&&!qForQM?SURAHS[[...qSel][0]-1]:null;$("qRange").hidden=!one;
+  if(one){const f=$("qFrom"),t=$("qTo");$("qRangeName").textContent="سورة "+one.name+" ("+ayahCount(one.ayahs)+")";
+    if(f.dataset.s!==String(one.n)){f.dataset.s=String(one.n);f.value=1;t.value=one.ayahs}
+    $("qRangeBtn").textContent=rangeLabel(+f.value,+t.value,one.ayahs)+" · تغيير"}
 }
+$("qRangeBtn").onclick=async()=>{const f=$("qFrom"),t=$("qTo"),sn=+f.dataset.s;if(!sn)return;
+  const r=await pickAyahs(sn,+f.value,+t.value);if(r){f.value=r.f;t.value=r.t;qCount()}};
 $("qSearch").oninput=renderQList;
 $("qJuz").onclick=()=>{for(let i=78;i<=114;i++)qSel.add(i);renderQList()};
 $("qShort").onclick=()=>{for(let i=93;i<=114;i++)qSel.add(i);renderQList()};
 $("qNone").onclick=()=>{qSel.clear();renderQList()};
 $("qRec").onchange=()=>LSset("lj-qrec",$("qRec").value);
 $("qGo").onclick=()=>{
+  if(qForQM){/* in the order ticked; the quick groups add in mushaf order */
+    [...qSel].forEach(s=>qmSegs.push({s,f:1,t:surahLen(s)}));$("quranDlg").close();renderSegs();qmInfo();
+    setHint("✓ أُضيف "+surahCount(qSel.size)+". حدّد الآيات لكل سورة أو اتركها كاملة.");return}
   const q=quranList(true),rec=+$("qRec").value,picked=[...qSel].sort((a,b)=>a-b);if(!picked.length)return;
   let range="";
   if(picked.length===1){
@@ -1100,12 +1237,28 @@ $("qGo").onclick=()=>{
   setHint(n?"✓ أُضيف "+ar(n)+(n===1?" سورة":" سور")+" بصوت "+recName(rec)+".":"هذه السور موجودة في القائمة بالقارئ نفسه.",!n);
 };
 
-/* ================= وضع القرآن: a range that may cross surahs, with repeat each ayah / repeat the range =================
-   stored as  qsession:<reciter>/<fromSurah>:<fromAyah>-<toSurah>:<toAyah>/<eachAyah>/<rounds>   (rounds 0 = nonstop) */
-const qsLink=o=>"qsession:"+o.rec+"/"+o.fs+":"+o.fa+"-"+o.ts+":"+o.ta+"/"+o.each+"/"+o.rounds;
-function qsTitle(o){return surahName(o.fs)+" "+ar(o.fa)+" – "+surahName(o.ts)+" "+ar(o.ta)}
-function qsSub(o){return recName(o.rec)+(o.each>1?" · كل آية ×"+ar(o.each):"")+(o.rounds!==1?" · المدى "+(o.rounds?"×"+ar(o.rounds):"بلا توقف"):"")}
-function qsSurahs(o){const a=[];for(let s=o.fs;s<=o.ts;s++)a.push({rec:o.rec,surah:s});return a}
+/* ================= وضع القرآن: any surahs in any order, each whole or a range of ayahs, with repeat each ayah / repeat all =================
+   stored as  qsession:<reciter>/<parts>/<eachAyah>/<rounds>   (rounds 0 = nonstop)
+   parts: comma separated, each  <surah>  (whole)  or  <surah>:<from>-<to>  (to "e" = end of surah)
+   older links  <fromSurah>:<fromAyah>-<toSurah>:<toAyah>  still open */
+const surahLen=s=>SURAHS&&SURAHS[s-1]?SURAHS[s-1].ayahs:0;
+function qsParseSegs(str){
+  const old=str.match(/^(\d{1,3}):(\d+)-(\d{1,3}):(\d+)$/);
+  if(old){const fs=+old[1],fa=+old[2],ts=+old[3],ta=+old[4];if(fs<1||ts>114||ts<fs)return null;
+    const a=[];for(let s=fs;s<=ts;s++)a.push({s,f:s===fs?Math.max(1,fa):1,t:s===ts?ta:0});return a}
+  const a=[];
+  for(const part of str.split(",")){const m=part.match(/^(\d{1,3})(?::(\d+)-(\d+|e))?$/);if(!m)return null;
+    const s=+m[1],f=m[2]?Math.max(1,+m[2]):1,t=m[3]&&m[3]!=="e"?+m[3]:0;if(s<1||s>114||(t&&t<f))return null;a.push({s,f,t})}
+  return a.length&&a.length<=300?a:null;
+}
+function segStr(g){const n=surahLen(g.s),t=g.t&&g.t===n?0:g.t;return g.f<=1&&!t?String(g.s):g.s+":"+g.f+"-"+(t||"e")}
+const segEnd=g=>{const n=surahLen(g.s);return Math.min(g.t||n,n||g.t)};
+const qsLink=o=>"qsession:"+o.rec+"/"+o.segs.map(segStr).join(",")+"/"+o.each+"/"+o.rounds;
+function segLabel(g){const n=surahLen(g.s),t=g.t||n;return surahName(g.s)+(g.f<=1&&t===n?"":" "+(g.f===t?ar(g.f):ar(g.f)+"–"+ar(t)))}
+const surahCount=(n,gen)=>n===1?"سورة واحدة":n===2?(gen?"سورتين":"سورتان"):ar(n)+(n<=10?" سور":" سورة");
+function qsTitle(o){const g=o.segs;return g.length<=3?g.map(segLabel).join("، "):segLabel(g[0])+" … "+segLabel(g[g.length-1])+" ("+surahCount(qsSurahs(o).length)+")"}
+function qsSub(o){return recName(o.rec)+(o.each>1?" · كل آية ×"+ar(o.each):"")+(o.rounds!==1?" · الكل "+(o.rounds?"×"+ar(o.rounds):"بلا توقف"):"")}
+function qsSurahs(o){return [...new Set(o.segs.map(g=>g.s))].map(s=>({rec:o.rec,surah:s}))}
 const qsSaved=o=>qsSurahs(o).every(isSaved);
 async function qsSaveAll(o){const list=qsSurahs(o);let i=0;for(const s of list){i++;setHint("جارٍ الحفظ على الجهاز: "+ar(i)+" من "+ar(list.length)+"…");if(!isSaved(s))await saveSurah(s,true)}
   setHint(qsSaved(o)?"✓ كل السور المطلوبة محفوظة للاستماع دون إنترنت.":"تعذّر حفظ بعض السور. تحقّق من الاتصال.",!qsSaved(o));qmInfo()}
@@ -1116,7 +1269,7 @@ async function playQSession(it){
   try{await loadSurahs()}catch(e){failed("تعذّر تحميل بيانات السور. تحقّق من الاتصال.");return}
   if(cur!==it)return;
   const plan=[];
-  for(let s=o.fs;s<=o.ts;s++){const a1=s===o.fs?o.fa:1,a2=s===o.ts?o.ta:SURAHS[s-1].ayahs;
+  for(const g of o.segs){const s=g.s,a2=segEnd(g),a1=Math.min(g.f,a2);
     if(o.each>1)for(let a=a1;a<=a2;a++)plan.push({surah:s,from:a,to:a});else plan.push({surah:s,from:a1,to:a2})}
   QS={it,o,plan,idx:0,count:1,round:1,loaded:0};
   if("mediaSession" in navigator)try{navigator.mediaSession.metadata=new MediaMetadata({title:it.title,artist:recName(o.rec),album:"القرآن الكريم"})}catch(e){}
@@ -1160,17 +1313,39 @@ setInterval(()=>{
 },50);
 /* the panel shown at the top of the Quran playlist */
 let qmEditing=null,qmReady=false;
+let qmSegs=[];
 function qmVal(){
-  const g=id=>+$(id).value;let o={rec:g("qmRec"),fs:g("qmFS"),fa:Math.max(1,Math.round(g("qmFA")||1)),ts:g("qmTS"),ta:Math.max(1,Math.round(g("qmTA")||1)),each:g("qmEach"),rounds:g("qmRounds")};
-  o.fa=Math.min(o.fa,SURAHS[o.fs-1].ayahs);o.ta=Math.min(o.ta,SURAHS[o.ts-1].ayahs);
-  if(o.ts<o.fs||(o.ts===o.fs&&o.ta<o.fa))[o.fs,o.fa,o.ts,o.ta]=[o.ts,o.ta,o.fs,o.fa];   /* keep mushaf order */
-  return o;
+  const g=id=>+$(id).value;
+  const segs=qmSegs.map(x=>{const n=surahLen(x.s),f=Math.min(Math.max(1,Math.round(x.f)||1),n),t=Math.min(Math.max(f,Math.round(x.t)||n),n);return{s:x.s,f,t}});
+  return{rec:g("qmRec"),segs,each:g("qmEach"),rounds:g("qmRounds")};
+}
+function renderSegs(){
+  const ul=$("qmSegs");ul.textContent="";
+  if(!qmSegs.length){const li=document.createElement("li");li.className="empty";li.textContent="لا سور بعد. اضغط «＋ إضافة سور» واختر سورة أو أكثر.";ul.appendChild(li)}
+  qmSegs.forEach((g,i)=>{
+    const n=surahLen(g.s),li=document.createElement("li");li.className="qseg";
+    const nm=document.createElement("div");nm.className="qsn";
+    const b=document.createElement("b");b.textContent=ar(g.s)+" · "+surahName(g.s);
+    const sm=document.createElement("small");
+    const whole=g.f<=1&&g.t>=n;
+    sm.textContent=whole?"كاملة · "+ayahCount(n):ayahCount(g.t-g.f+1)+" من "+ar(n);
+    if(!whole){const w=document.createElement("button");w.type="button";w.textContent="كاملة";w.onclick=()=>{g.f=1;g.t=n;renderSegs();qmInfo()};sm.appendChild(w)}
+    nm.append(b,sm);
+    const rb=document.createElement("button");rb.type="button";rb.className="qrng";rb.textContent=whole?"كاملة":g.f===g.t?ar(g.f):ar(g.f)+"–"+ar(g.t);
+    rb.setAttribute("aria-label","اختيار الآيات من سورة "+surahName(g.s));
+    rb.onclick=async()=>{const r=await pickAyahs(g.s,g.f,g.t);if(r){g.f=r.f;g.t=r.t;renderSegs();qmInfo()}};
+    const x=document.createElement("button");x.type="button";x.className="x";x.textContent="✕";x.setAttribute("aria-label","إزالة سورة "+surahName(g.s));
+    x.onclick=()=>{qmSegs.splice(i,1);renderSegs();qmInfo()};
+    li.append(nm,rb,x);ul.appendChild(li);
+  });
+  $("qmRev").hidden=qmSegs.length<2;$("qmClear").hidden=!qmSegs.length;
 }
 function qmInfo(){
-  if(!qmReady)return;const o=qmVal();let n=0;for(let s=o.fs;s<=o.ts;s++)n+=(s===o.ts?o.ta:SURAHS[s-1].ayahs)-(s===o.fs?o.fa:1)+1;
-  const total=o.ts-o.fs+1,saved=qsSurahs(o).filter(isSaved).length;
-  $("qmFA").max=SURAHS[o.fs-1].ayahs;$("qmTA").max=SURAHS[o.ts-1].ayahs;
-  $("qmInfo").textContent=ayahCount(n)+(total>1?" من "+ar(total)+" سور":"")+" · محفوظ على الجهاز: "+(saved===total?"كلها ✓":ar(saved)+" من "+ar(total));
+  if(!qmReady)return;const o=qmVal(),none=!o.segs.length;
+  ["qmPlay","qmAdd"].forEach(id=>$(id).disabled=none);
+  if(none){$("qmInfo").textContent="";$("qmSave").hidden=true;if(!qmNameDirty)$("qmName").value="";return}
+  const n=o.segs.reduce((a,g)=>a+g.t-g.f+1,0),total=qsSurahs(o).length,saved=qsSurahs(o).filter(isSaved).length;
+  $("qmInfo").textContent=ayahCount(n)+(total>1?" من "+surahCount(total,true):"")+" · محفوظ على الجهاز: "+(saved===total?"كلها ✓":ar(saved)+" من "+ar(total));
   $("qmSave").hidden=saved===total;
   if(!qmNameDirty)$("qmName").value=qsTitle(o);
 }
@@ -1181,21 +1356,20 @@ async function qmInit(){
   try{await loadSurahs()}catch(e){$("qmInfo").textContent="تعذّر تحميل بيانات السور. تحقّق من الاتصال.";return}
   const fill=(id,opts)=>{const el=$(id);el.textContent="";opts.forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;el.appendChild(o)})};
   fill("qmRec",RECITERS.map(([id,n,st])=>[id,n+" · "+st]));
-  const sl=SURAHS.map(s=>[s.n,ar(s.n)+" · "+s.name]);fill("qmFS",sl);fill("qmTS",sl);
   fill("qmEach",[[1,"لا"],[2,"×٢"],[3,"×٣"],[5,"×٥"],[7,"×٧"],[10,"×١٠"]]);
   fill("qmRounds",[[1,"لا"],[2,"×٢"],[3,"×٣"],[5,"×٥"],[10,"×١٠"],[0,"بلا توقف"]]);
   let last=null;try{last=JSON.parse(LS("lj-qmode")||"null")}catch(e){}
-  qmReady=true;qmSet(last||{rec:+(LS("lj-qrec")||12),fs:1,fa:1,ts:1,ta:7,each:1,rounds:1});
+  if(last&&!Array.isArray(last.segs))last=last.fs?{...last,segs:qsParseSegs(last.fs+":"+last.fa+"-"+last.ts+":"+last.ta)||[]}:null;
+  qmReady=true;qmSet(last||{rec:+(LS("lj-qrec")||12),segs:[{s:1,f:1,t:7}],each:1,rounds:1});
 }
 function qmSet(o){
-  if(!qmReady)return;["qmRec","qmFS","qmTS","qmEach","qmRounds"].forEach((id,i)=>$(id).value=[o.rec,o.fs,o.ts,o.each,o.rounds][i]);
-  $("qmFA").value=o.fa;$("qmTA").value=o.ta;qmInfo();
+  if(!qmReady)return;["qmRec","qmEach","qmRounds"].forEach((id,i)=>$(id).value=[o.rec,o.each,o.rounds][i]);
+  qmSegs=(o.segs||[]).map(g=>({s:g.s,f:g.f||1,t:g.t||surahLen(g.s)}));renderSegs();qmInfo();
 }
-["qmRec","qmFS","qmTS","qmEach","qmRounds","qmFA","qmTA"].forEach(id=>$(id).addEventListener("change",()=>{
-  if(id==="qmFS"){$("qmFA").value=1;if(+$("qmTS").value<+$("qmFS").value){$("qmTS").value=$("qmFS").value}if(+$("qmTS").value===+$("qmFS").value)$("qmTA").value=SURAHS[+$("qmFS").value-1].ayahs}
-  if(id==="qmTS")$("qmTA").value=SURAHS[+$("qmTS").value-1].ayahs;
-  qmInfo();
-}));
+["qmRec","qmEach","qmRounds"].forEach(id=>$(id).addEventListener("change",qmInfo));
+$("qmPick").onclick=()=>openQuranPicker(true);
+$("qmRev").onclick=()=>{qmSegs.reverse();renderSegs();qmInfo()};
+$("qmClear").onclick=()=>{qmSegs=[];renderSegs();qmInfo()};
 /* the Quran mode panel: on the Quran playlist only; ✎ on a saved range loads it here */
 function qmShowBody(on){$("qmBody").hidden=!on;$("qmToggle").textContent=on?"إخفاء":"إظهار";$("qmToggle").setAttribute("aria-expanded",String(on));LSset("lj-qmhide",on?"":"1")}
 $("qmToggle").onclick=()=>qmShowBody($("qmBody").hidden);
@@ -1206,15 +1380,15 @@ async function openQM(){
   $("qmode").hidden=false;qmShowBody(true);await qmInit();
   $("qmode").scrollIntoView({behavior:"smooth",block:"start"});
 }
-$("qmPlay").onclick=()=>{if(!qmReady)return;const o=qmVal();qmSet(o);LSset("lj-qmode",JSON.stringify(o));LSset("lj-qrec",String(o.rec));start([qmItem(o)],0)};
+$("qmPlay").onclick=()=>{if(!qmReady)return;const o=qmVal();if(!o.segs.length)return;qmSet(o);LSset("lj-qmode",JSON.stringify(o));LSset("lj-qrec",String(o.rec));start([qmItem(o)],0)};
 $("qmSave").onclick=()=>{if(qmReady)qsSaveAll(qmVal())};
 $("qmAdd").onclick=()=>{
-  if(!qmReady)return;const o=qmVal(),q=quranList(true),link=qsLink(o);LSset("lj-qmode",JSON.stringify(o));
+  if(!qmReady)return;const o=qmVal(),q=quranList(true),link=qsLink(o),key=linkKey(link),same=x=>linkKey(String(x.link).trim())===key;if(!o.segs.length)return;LSset("lj-qmode",JSON.stringify(o));
   const name=$("qmName").value.trim(),title=name||qsTitle(o);
   if(qmEditing){const r=q.items.find(x=>String(x.link).trim()===qmEditing);
-    if(r&&link!==qmEditing&&q.items.some(x=>x!==r&&String(x.link).trim()===link)){setHint("هذا المدى بالإعدادات نفسها محفوظ في القائمة.",true);return}
+    if(r&&q.items.some(x=>x!==r&&same(x))){setHint("هذا المدى بالإعدادات نفسها محفوظ في القائمة.",true);return}
     if(r){r.link=link;r.title=title}qmStopEdit();saveLists();refresh();setHint("✓ حُفظ التعديل على «"+title+"».");return}
-  if(q.items.some(x=>String(x.link).trim()===link)){setHint("هذا المدى بالإعدادات نفسها محفوظ في القائمة.",true);return}
+  if(q.items.some(same)){setHint("هذا المدى بالإعدادات نفسها محفوظ في القائمة.",true);return}
   q.items.push({link,title,cat:"قرآن",age:"",added:Date.now()});qmNameDirty=false;qmInfo();saveLists();refresh();setHint("✓ حُفظ «"+title+"» في قائمة القرآن. اضغطه لاحقًا للتشغيل مباشرة.");
 };
 async function qmEdit(it){
@@ -1390,6 +1564,13 @@ function refresh(){
   renderTabs();render();wantSets();
   if(tab==="core"&&r.bad)setHint("تم تجاهل "+ar(r.bad)+" رابط غير مدعوم في المختارات.",true);
 }
+let renamingItem=null;
+function openItemName(it){renamingItem=it.link;$("fItemName").value=it.title;$("itemNameDlg").showModal();$("fItemName").select()}
+$("itemNameForm").onsubmit=e=>{e.preventDefault();
+  const t=$("fItemName").value.trim(),l=curList();if(!t||!l)return;
+  const r=l.items.find(x=>String(x.link).trim()===renamingItem);if(r){r.title=t;saveLists();refresh()}
+  $("itemNameDlg").close();setHint("✓ صار الاسم «"+t+"».");
+};
 let renaming=null;
 function openName(list){
   renaming=list;$("nameH").textContent=list?"تسمية القائمة":"قائمة جديدة";$("fName").value=list?list.name:"";$("nameDlg").showModal();
@@ -1414,7 +1595,7 @@ function openListMenu(id){
     add("📖 إضافة سور",()=>{close();openQuranPicker()});
     add("⬇ حفظ الكل للاستماع دون إنترنت",()=>{close();saveAllQuran()});
   }else if(own){
-    add("＋ إضافة رابط",()=>{close();openAdd()});
+    add("＋ إضافة رابط أو ملف",()=>{close();openAdd()});
     add("✎ تغيير الاسم",()=>{close();openName(l)});
     const d=add("🗑 حذف القائمة",()=>{
       if(!d.classList.contains("sure")){d.classList.add("sure");d.textContent="اضغط مرة أخرى لحذف «"+l.name+"» وكل ما فيها";return}
@@ -1555,7 +1736,7 @@ document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest("di
 /* tapping outside a window (on the dark backdrop) closes it; the add window keeps a pasted link */
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{
   if(e.target!==d)return;
-  if(d.id==="addDlg"&&$("fLink").value.trim())return;
+  if(d.id==="addDlg"&&(addMode==="file"?picked.length:$("fLink").value.trim()))return;
   d.close();
 }));
 let fAgeVal="";
@@ -1565,7 +1746,7 @@ function renderAgeBtns(){
     b.setAttribute("aria-pressed",String(a===fAgeVal));
     b.onclick=()=>{fAgeVal=fAgeVal===a?"":a;renderAgeBtns()};el.appendChild(b)});
 }
-function openAdd(){
+function openAdd(only){if(typeof only!=="string")only="";
   const l=curList();if(!l)return;
   if(l.id===QURAN_ID){openQuranPicker();return}
   $("addH").textContent="إضافة إلى «"+l.name+"»";
@@ -1573,7 +1754,7 @@ function openAdd(){
   const cl=$("catList");cl.textContent="";
   [...new Set([...DEFAULT_CATS,...parseLines(CORE).map(r=>r.cat),...ITEMS.map(i=>i.cat)])].filter(Boolean).forEach(c=>{const o=document.createElement("option");o.value=c;cl.appendChild(o)});
   fAgeVal=AGE_ORDER.includes(age)?age:"";renderAgeBtns();if(cat)$("fCat").value=cat;
-  $("addDlg").showModal();
+  picked=[];$("addModes").hidden=!!only;$("addDlg").showModal();setAddMode(only||(LS("lj-addmode")==="file"?"file":"link"));
 }
 
 
@@ -1639,7 +1820,7 @@ function scProbe(url){
   })).catch(()=>null).then(r=>{if(!r)probeCache.delete(url);return r});
   probeCache.set(url,pr);return pr;
 }
-function exitSet(){setMode=null;$("setBox").hidden=true;$("titleWrap").hidden=false;$("saveBtn").textContent="حفظ";$("saveBtn").disabled=false}
+function exitSet(){setMode=null;$("setBox").hidden=true;$("titleWrap").hidden=addMode==="file";if(addMode!=="file"){$("saveBtn").textContent="حفظ";$("saveBtn").disabled=false}}
 function enterSet(link,res){
   const key=expandFrom||parseLink(link).url;
   SETS.set(key,{tracks:res.tracks,total:res.total,at:Date.now()});saveSets();
@@ -1668,7 +1849,7 @@ function renderSet(){
 function setCount(){const n=setMode.tracks.filter(t=>t.on&&(expandFrom||!t.have)).length;$("saveBtn").textContent=expandFrom?"حفظ الاختيار ("+ar(n)+")":"إضافة ("+ar(n)+" مقطع)";$("saveBtn").disabled=!n}
 /* split a saved SoundCloud playlist item into the tracks you pick */
 function expandItem(it){
-  openAdd();expandFrom=it.link;
+  openAdd("link");expandFrom=it.link;
   $("addH").textContent="المقاطع الظاهرة من «"+it.title+"»";
   $("fCat").value=it.cat==="أخرى"?"":it.cat;fAgeVal=AGE_ORDER.includes(it.age)?it.age:"";renderAgeBtns();
   $("fLink").value=it.link;$("fLink").oninput();
@@ -1732,6 +1913,7 @@ function afterSave(text,raw){
   msg.textContent=text;msg.className="msg ok";$("fLink").focus();
 }
 $("addForm").onsubmit=async e=>{e.preventDefault();
+  if(addMode==="file"){saveFiles();return}
   const l=curList(),raw=$("fLink").value.trim(),msg=$("addMsg");if(!l)return;
   const catV=$("fCat").value.trim(),ageV=fAgeVal||"لكل الأعمار";
   if(setMode){
@@ -1783,7 +1965,7 @@ function shareUrl(it){
   const s=it.src;
   if(s.kind==="yt")return"https://www.youtube.com/watch?v="+s.id;
   if(s.kind==="ytlist")return"https://www.youtube.com/playlist?list="+s.list;
-  if(s.kind==="qsession")return"https://quran.com/"+s.fs+"/"+s.fa;
+  if(s.kind==="qsession")return"https://quran.com/"+s.segs[0].s+"/"+s.segs[0].f;
   if(s.kind==="quran")return"https://quran.com/"+s.surah+(s.from?"/"+s.from+"-"+s.to:"");
   return s.url;
 }
@@ -1943,6 +2125,7 @@ function rowActions(it,box){
     else add("⬇","حفظ للاستماع دون إنترنت",()=>saveSurah(it.src));
     if(own&&!it.parent)add("✎","تغيير مدى الآيات",()=>openRange(it));
   }
+  if(own&&!it.parent&&it.src.kind!=="qsession"&&it.src.kind!=="quran")add("✎","تغيير الاسم",()=>openItemName(it));
   if(own&&it.parent){
     add("🗑","إخفاء من هذه القائمة",()=>{const l=curList(),rec=l&&l.items.find(r=>String(r.link).trim()===it.parent.link);
       if(rec){rec.hide=[...(rec.hide||[]),it.link];saveLists()}refresh();
