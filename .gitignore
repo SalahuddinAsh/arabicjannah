@@ -1,0 +1,8 @@
+# Mac
+.DS_Store
+# old Google Sheets setup (not used any more)
+Code.gs
+*.xlsx
+# backups of your lists stay on your device, not in git
+*.json
+*.txt
